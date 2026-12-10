@@ -1,4 +1,4 @@
-My personal dotfiles: neovim, powershell, alacritty, wezterm, vscode, etc.
+My personal dotfiles: neovim, yazi, powershell, windows-terminal, keyboard, etc.
 
 ## Links to configuration files
 
@@ -11,9 +11,6 @@ My personal dotfiles: neovim, powershell, alacritty, wezterm, vscode, etc.
 
 ### lazygit
 `mklink /D C:\Users\ThinkPad\AppData\Local\lazygit D:\Dotfiles\lazygit`
-
-### alacritty
-`mklink /D C:\Users\ThinkPad\AppData\Roaming\alacritty D:\Dotfiles\alacritty`
 
 ### PowerShell
 `mklink /D C:\Users\ThinkPad\Documents\PowerShell D:\Dotfiles\PowerShell`
