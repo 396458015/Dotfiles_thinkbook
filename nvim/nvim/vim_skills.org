@@ -1,0 +1,1561 @@
+* Vim 技巧
+  1. NORMAL模式下, SHIFT 相当于移动加速键,  w b e 移动光标很慢, 但是 W B E 走的很快.
+  2. NORMAL模式下, C-o 跳转到光标之前的位置.
+  3. 插入模式下, CTRL-X CTRL-F 可以方便的补全当前目录的文件名.
+  4. 插入模式下, 当你发现一个单词写错了, 应该多用 CTRL-W 这比 <BackSpace> 快.
+  5. VISUAL模式下, 用 v 命令选择文本时, 可以用 o 掉头选择, 有时很有用.
+  6. 排版
+    :ce(nter) 本行文字居中  :le(ft) 本行文字靠左  :le(ft) 本行文字靠左  :ri(ght) 本行文字靠右
+    gq 对选中的文字重排, 即对过长的文字进行断行
+    :Pangu 格式化
+  7. 查看历史命令记录,NORMAL模式下'q:'
+  8. 在 每一 行尾 添加 something ,":'<,'>s/$/something/g"
+    在 每一 行首 添加 something ,":'<,'>s/^/something/g"
+  9. VISUAL模式选中后,zf可以自动为选中的部分生成{{{}}}折叠符,zd可以删除折叠符
+  10. 大小写互换,VISUAl选中后u/U可以大小写互换，同样~也可以
+  11. INSERT模式下<c-w>删除上一个单词,<C-u>删除这一行光标前的所有内容
+  12. 数字序列生成.VISUAL块选数字后,g <C-a>:累计+1,<C-x>:累计-1
+  13. 删除某段行,":1,100d",删除1-100行
+  14. 第1列排序:'sort n' 增序; 'sort! n' 降序; '1,4sort n' 对指定行排序
+    第2列排序(逗号隔开):'sort /[^,]*,/ n' 增序;'sort! /[^,]*,/ n'降序
+  15. 'sort nu' 排序+去重
+  16. 相对行号的使用: 1) 向下跳转行 nj; 向上跳转行 nk;
+                     2）删除多行 ndj, 删除从光标行-光标行以下的多行(相对行号);
+                        区别于使用ndd, 非相对行号时使用ndd, 相当于删除n行,包含光标行, 删除相对行号的n-1行
+  17. 折叠     zc zC     所有 zM
+      打开折叠 zo zO     所有 zR
+  18. 删除只要含有123的行 :g/123/d
+      删除空行 :g/^$/d
+  19. marks
+         -- 设定标记 m + 任一英文字
+         -- 删除标记
+                     :delm + 标记的英文字母
+                     :delm a-c 删除a至c的标记，
+                     :delm A-Z 删除全部大写标记
+                     :delm!    删除全部小写标记
+         -- 移动至标记
+                     ` + 标记的英文字母  移动到标记光标处
+                     ' + 标记的英文字母  移动到标记行首
+
+* icons
+ ✗ ✖️ ❌ ⚡ ⚠️ 🔍📝❓🚫⛔❗🍅⏰
+ Modified 📝
+ ⏰⏳⌛
+ , , , , , , , , , , 﫠
+
+* plugins
+** Telescope file_browser
+ mappings
+" <A-c>/c   create
+" <A-r>/r	rename	        Rename multi-selected files/folders
+" <A-y>/y	copy	        Copy (multi-)selected files/folders to current path
+" <A-d>/d	delete	        Delete (multi-)selected files/folders
+" <A-m>/m	move	        Move multi-selected files/folders to current path
+" <C-o>/o	open	        Open file/folder with default system application
+
+" <C-g>/g	goto_parent_dir	Go to parent directory
+" <C-e>/e	goto_home_dir	Go to home directory
+" <C-w>/w	goto_cwd	    Go to current working directory (cwd)
+" <C-t>/t	change_cwd	    Change nvim's cwd to selected folder/file(parent)
+" <C-f>/f	toggle_browser	Toggle between file and folder browser
+" <C-h>/h	toggle_hidden	Toggle hidden files/folders
+" <C-s>/s	toggle_all	    Toggle all entries ignoring ./ and ../
+" 多选      <Tab>
+
+** whick-key
+-- override the label used to display some keys. It doesn't effect WK in any other way.
+-- For example:
+-- ["<space>"] = "SPC",
+-- ["<cr>"] = "RET",
+-- ["<tab>"] = "TAB",
+
+** nightfox
+note: nightfox color change: (1) white:   #dfdfe0 -> #abb2bf  ps:白色变浅
+                             (2) fg1:     #cdcecf -> #abb2bf  ps:白色变浅,同上
+                             (3) comment: #738091 -> #5c6370  ps:注释颜色变浅
+                             (4) sel0:    #2b3b51 -> #3e4452  ps:V模式框选颜色变深
+                             file: "C:\Users\ThinkPad\AppData\Local\nvim-data\lazy\nightfox.nvim\lua\nightfox\palette\nightfox.lua"
+Dark:  nightfox duskfox terafox nordfox Carbonfox
+Light: dayfox dawnfox
+
+** << Plugin - vim-visual-increment-master >>
+ <C-a>增加(差值1) <C-x>减小(差值1)
+ n<C-a>增加(差值n) n<C-x>减小(差值n)
+
+ <C-a>增加       <C-a>增加       n<C-a>增加
+ 1         1     a         a     1         1
+ 1   ----> 2     a   ----> b     1   ----> 1+n
+ 1         3     a         c     1         1+2n
+
+** latex plugin
+   #+BEGIN_SRC vim
+" {{{ LATEX插件 << Plugin - lervag/vimtex >>
+SumatraPDF 软件中设置：
+"nvr --remote-silent %f -c %l"
+" }}}
+   #+END_SRC
+
+** increment date << vim-speeddating-master >>
+" 查看日期格式':SpeedDatingFormat'
+" 在'C:/Users/ThinkPad/AppData/Local/nvim-data/Maxl/Local_Plugins/vim-speeddating-master/plugin/speeddating.vim'增加新格式
+" SpeedDatingFormat %Y-%m-%d %a %H:%M               " define 1
+" SpeedDatingFormat %Y-%m-%d (%a)%*                 " define 2
+" SpeedDatingFormat %Y-%m-%d %a                     " define 3
+
+** dashboard
+   退出时会报错
+   解决办法将
+   "C:\Users\ThinkPad\AppData\Local\nvim-data\lazy\dashboard-nvim\lua\dashboard\events.lua"
+   中第27-52行的代码注释，完美解决。
+#+BEGIN_SRC lua
+-- startify style (hyper)
+    config = function()
+      require('dashboard').setup({
+      theme = 'hyper',
+      shortcut_type = 'number',
+      config = {
+        disable_move = false,
+        week_header = { enable = true },
+        packages = { enable = false },
+        project = {
+          enable = false,
+        },
+        shortcut = {
+            {
+              icon = ' ',
+              desc = 'Recently files',
+              group = 'Label',
+              action = 'LeaderfMru',  --leaderf
+              --action = 'Telescope oldfiles',  --Telescope
+              key= 'r',
+            },
+            {
+              icon = ' ',
+              desc = 'dotfiles',
+              group = 'Number',
+              action = "edit $MYVIMRC | tcd %:p:h",--tabnew;edit
+              key = 'd',
+            },
+            {
+              icon = ' ',
+              desc = 'New File',
+              group = 'Number',
+              action = 'enew',
+              key = 'i',
+            },
+            {
+              icon = " ",
+              desc = "Exit",
+              group = 'Number',
+              action = "qa",
+              key = "q",
+            },
+        },
+        mru = { limit = 15, icon = '📚 ', label = 'Recently Files' },
+        --header ={
+        --},
+        footer = function()
+            return {
+                '',
+                '',
+                [[. ,-"-.   ,-"-. ,-"-.   ,-"-. ,-"-.   ,]],
+                [[ X | | \ / | | X | | \ / | | X | | \ / ]],
+                [[/ \| | |X| | |/ \| | |X| | |/ \| | |X| ]],
+                [[   `-!-' `-!-"   `-!-' `-!-'   `-!-' `-]],
+                '',
+                '',
+                "🎉 NVIM(v" .. vim.version().major .. "." .. vim.version().minor .. "." .. vim.version().patch .. ") " .. "loaded " .. require("lazy").stats().count .. " plugins  in " .. require"lazy".stats().startuptime .. " ms 🎉",
+            }
+        end
+      },
+  	  hide = {
+  		statusline = true,
+  		tabline = true,
+  		winbar = true,
+  	},
+    })
+    end,
+  },
+
+#+END_SRC
+
+
+#+BEGIN_SRC lua
+header ={
+    "",
+    "",
+    " ⣿⣿⣷⡁⢆⠈⠕⢕⢂⢕⢂⢕⢂⢔⢂⢕⢄⠂⣂⠂⠆⢂⢕⢂⢕⢂⢕⢂⢕⢂ ",
+    " ⣿⣿⣿⡷⠊⡢⡹⣦⡑⢂⢕⢂⢕⢂⢕⢂⠕⠔⠌⠝⠛⠶⠶⢶⣦⣄⢂⢕⢂⢕ ",
+    " ⣿⣿⠏⣠⣾⣦⡐⢌⢿⣷⣦⣅⡑⠕⠡⠐⢿⠿⣛⠟⠛⠛⠛⠛⠡⢷⡈⢂⢕⢂ ",
+    " ⠟⣡⣾⣿⣿⣿⣿⣦⣑⠝⢿⣿⣿⣿⣿⣿⡵⢁⣤⣶⣶⣿⢿⢿⢿⡟⢻⣤⢑⢂ ",
+    " ⣾⣿⣿⡿⢟⣛⣻⣿⣿⣿⣦⣬⣙⣻⣿⣿⣷⣿⣿⢟⢝⢕⢕⢕⢕⢽⣿⣿⣷⣔ ",
+    " ⣿⣿⠵⠚⠉⢀⣀⣀⣈⣿⣿⣿⣿⣿⣿⣿⣿⣿⣗⢕⢕⢕⢕⢕⢕⣽⣿⣿⣿⣿ ",
+    " ⢷⣂⣠⣴⣾⡿⡿⡻⡻⣿⣿⣴⣿⣿⣿⣿⣿⣿⣷⣵⣵⣵⣷⣿⣿⣿⣿⣿⣿⡿ ",
+    " ⢌⠻⣿⡿⡫⡪⡪⡪⡪⣺⣿⣿⣿⣿⣿⠿⠿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠃ ",
+    " ⠣⡁⠹⡪⡪⡪⡪⣪⣾⣿⣿⣿⣿⠋⠐⢉⢍⢄⢌⠻⣿⣿⣿⣿⣿⣿⣿⣿⠏⠈ ",
+    " ⡣⡘⢄⠙⣾⣾⣾⣿⣿⣿⣿⣿⣿⡀⢐⢕⢕⢕⢕⢕⡘⣿⣿⣿⣿⣿⣿⠏⠠⠈ ",
+    " ⠌⢊⢂⢣⠹⣿⣿⣿⣿⣿⣿⣿⣿⣧⢐⢕⢕⢕⢕⢕⢅⣿⣿⣿⣿⡿⢋⢜⠠⠈ ",
+    " ⠄⠁⠕⢝⡢⠈⠻⣿⣿⣿⣿⣿⣿⣿⣷⣕⣑⣑⣑⣵⣿⣿⣿⡿⢋⢔⢕⣿⠠⠈ ",
+    " ⠨⡂⡀⢑⢕⡅⠂⠄⠉⠛⠻⠿⢿⣿⣿⣿⣿⣿⣿⣿⣿⡿⢋⢔⢕⢕⣿⣿⠠⠈ ",
+    " ⠄⠪⣂⠁⢕⠆⠄⠂⠄⠁⡀⠂⡀⠄⢈⠉⢍⢛⢛⢛⢋⢔⢕⢕⢕⣽⣿⣿⠠⠈ ",
+    "",
+    "",
+},
+footer = {
+    '',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣠⣀⣠⣤⣤⣤⣤⣤⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠴⠯⠭⣭⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣶⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣶⣿⣿⣶⣶⣶⣤⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠿⢯⣭⣽⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣿⣽⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⢀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢐⣛⣛⣻⣛⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣭⣭⣭⣭⣭⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⢀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⣒⣒⣒⣲⣒⣒⣒⣻⣿⣿⣿⣟⣉⣭⣭⣭⣭⣭⣭⣭⣿⣿⣿⣟⣋⣭⣭⣭⣭⣽⣧⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⣛⣛⣋⣉⡩⣭⣙⠻⣿⣿⣿⣿⢟⣋⡭⢭⣭⣝⢿⣿⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣛⠛⢞⣛⣶⣾⣿⣿⣿⣿⣧⡹⣿⣿⣿⣷⣾⢟⣡⣿⣿⡟⣯⠻⣿⣷⣾⡿⢋⣾⣿⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⡟⣩⣤⣤⡌⡏⢸⡿⠋⣠⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠶⠾⠶⠄⢿⣿⣿⣿⣿⣿⣿⣿⣷⣮⣭⣽⣭⣥⣾⣿⣿⣿⡇⣿⣷⣭⣭⣭⣵⣾⣿⣿⠀⠀⠀⠀⠀⣸⣿⣿⣿⣿⡟⢰⣿⣿⣿⠇⡅⠈⠀⠾⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣀⣦⠘⣛⣚⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⢻⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣧⡈⠛⢛⣡⣼⡇⢸⣿⣶⣌⣻⣿⣿⣿⣿⣿⡟⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⡆⢙⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡜⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠰⣿⣿⣿⣿⣿⣿⣿⣶⣿⣿⣿⣷⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠨⣭⡅⣤⡬⣭⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣽⣇⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠈⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⣦⠙⢀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠀⠀⠀⠀⠀⠀⢹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠿⠿⠟⢛⣛⣛⣛⣟⣛⣻⣻⣿⣿⣿⣿⣿⣿⣿⣿⠿⠿⠿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣶⣶⣿⣿⣿⣿⣿⣿⡟⠁⠀⠀⠀⠀⠀⠀⠀⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣿⣿⣿⣟⣛⣛⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⢿⣟⣛⣛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣈⣙⠻⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠛⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠛⠿⣿⣿⣿⣿⣿⣿⠿⠟⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠺⣿⣶⣶⣄⣈⣛⣛⣛⣛⣛⣛⣫⣭⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡀⢼⢿⣿⣷⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⣦⣄⡀⢀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠿⠁⠽⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⢿⣿⣿⣌⢻⣧⡀⣤⡀⢀⣀⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣐⣚⡓⠂⢻⣃⠸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⣌⠻⣿⣿⣆⠻⠧⠹⠷⢼⣿⣿⣆⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠘⣛⣶⣶⡛⠿⠆⠐⠸⣿⡆⢈⡛⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⢁⣦⡌⢿⣿⣆⠀⠀⠀⠀⠈⢋⣵⣷⣶⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣬⣭⣭⣤⣬⡍⠉⠁⠀⠀⠀⠀⢻⣷⠘⣿⣶⣬⣍⣛⣛⡛⠛⠛⢛⠋⣩⣴⣿⣿⣿⣌⠻⣿⣆⠀⠀⠀⢀⣼⣿⠟⢋⡅⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⣋⣙⠛⠿⣿⣿⣿⣆⠀⠀⠀⠀⣀⣼⠟⠈⣿⣿⣿⣿⣿⣿⠃⢘⠠⡆⣡⡌⣿⣿⣿⡿⢃⣶⣮⣍⣛⣛⣛⣛⣉⣤⣾⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⠀⠀⢠⣭⣭⣵⣤⣤⣍⠹⠿⠷⠶⠒⢚⣉⣭⣦⣶⣌⠻⢿⣿⣿⣿⣄⠸⣶⣶⣿⠃⣿⠛⣡⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠀⢠⠀⣺⣿⣿⣿⣿⣿⣿⣿⣷⡟⢻⣿⣿⣿⣿⣿⣿⣿⣿⣶⣶⣦⡌⠁⣴⣿⠛⣿⣿⠈⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⢀⡎⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⢘⡋⣸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⢀⡘⠿⠿⠛⢋⣴⡇⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠁⡟⣻⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⠀⠼⠆⠴⠾⠿⠿⢿⣿⣿⣿⣿⣿⣿⠈⢠⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢸⣿⣷⢐⠂⢸⣿⡇⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡏⠘⣰⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⠀⣐⣛⡃⣚⣛⣛⣿⣿⣿⣿⣿⣿⣿⣿⠀⠇⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠈⣿⣿⠈⡃⢸⣿⡇⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⣰⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '            ⠀⠀⠀⢐⣚⣒⡂⣒⣓⣶⣶⣿⣿⣿⣿⣿⣿⣏⣀⣐⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿⣿⠐⠆⢸⣿⡇⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⣿⣿⣿⣿⣿⣿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    '',
+},
+#+END_SRC
+
+** nvim-tree
+   #+BEGIN_SRC lua
+   --by lazy.nvim install
+  {
+    "kyazdani42/nvim-tree.lua",
+    branch = "master",
+    commit = "9914780",
+    cmd = { "NvimTreeOpen", "NvimTreeToggle" },
+  	dependencies = {
+        "kyazdani42/nvim-web-devicons",
+        branch = "master",
+        commit = "9697285",
+        event = "VeryLazy",
+    },
+    config = function()
+    local tree = require'nvim-tree'
+    local lib = require'nvim-tree.lib'
+    local function cd_dot_cb(node)
+      tree.change_dir(vim.fn.getcwd(-1))
+      if node.name ~= ".." then
+        lib.set_index_and_redraw(node.absolute_path)
+      end
+    end
+    local tree_cb = require'nvim-tree.config'.nvim_tree_callback
+    require'nvim-tree'.setup {
+        sort_by = "case_sensitive",
+        disable_netrw = true, -- disables netrw completely
+        hijack_netrw = true, -- hijack netrw window on startup
+        open_on_setup = true, -- open the tree when running this setup function
+        ignore_ft_on_setup = { "startify", "dashboard", "alpha", }, -- will not open on setup if the filetype is in this list
+        open_on_tab = false, -- opens the tree when changing/opening a new tab if the tree wasn't previously opened
+        hijack_cursor = true, --- hijack the cursor in the tree to put it at the start of the filename
+        update_focused_file = {enable = true, update_cwd = true, ignore_list = {}},
+        view = {
+            adaptive_size = true,
+            number = true,
+            relativenumber = false,
+            signcolumn = "yes",
+            mappings = {
+                custom_only = true,
+                list = {
+                    { key = {"<cr>", "o", "<2-LeftMouse>"}, cb = tree_cb("edit") },
+                    { key = {"<Tab>"},                      cb = tree_cb("next_sibling") },
+                    --{ key = {"<2-RightMouse>", "<C-]>"},    cb = tree_cb("cd") },
+                    { key = "<C-v>",                        cb = tree_cb("vsplit") },
+                    { key = "<C-x>",                        cb = tree_cb("split") },
+                    { key = "<C-t>",                        cb = tree_cb("tabnew") },
+                    --{ key = "<",                            cb = tree_cb("prev_sibling") },
+                    --{ key = ">",                            cb = tree_cb("next_sibling") },
+                    --{ key = {"P"},                          cb = tree_cb("parent_node") },
+                    --{ key = "<BS>",                         cb = tree_cb("close_node") },
+                    --{ key = "<S-CR>",                       cb = tree_cb("close_node") },
+                    --{ key = "<Tab>",                        cb = tree_cb("preview") },
+                    --{ key = "K",                            cb = tree_cb("first_sibling") },
+                    --{ key = "J",                            cb = tree_cb("last_sibling") },
+                    --{ key = "I",                            cb = tree_cb("toggle_ignored") },
+                    --{ key = {"H","<BS>"},                   cb = tree_cb("toggle_dotfiles") },
+                    { key = "R",                            cb = tree_cb("refresh") },
+                    { key = "c",                            cb = tree_cb("create") },
+                    { key = "d",                            cb = tree_cb("remove") },
+                    { key = "r",                            cb = tree_cb("rename") },
+                    --{ key = "<C-r>",                        cb = tree_cb("full_rename") },
+                    { key = "x",                            cb = tree_cb("cut") },
+                    { key = "y",                            cb = tree_cb("copy") },
+                    { key = "p",                            cb = tree_cb("paste") },
+                    { key = "Y",                            cb = tree_cb("copy_name") },
+                    --{ key = "Y",                            cb = tree_cb("copy_path") },
+                    --{ key = "Y",                            cb = tree_cb("copy_absolute_path") },
+                    --{ key = "gy",                           cb = tree_cb("copy_absolute_path") },
+                    --{ key = "[c",                           cb = tree_cb("prev_git_item") },
+                    --{ key = "]c",                           cb = tree_cb("next_git_item") },
+                    { key = {"-","h"},                      cb = tree_cb("dir_up") },
+                    --{ key = "s",                            cb = tree_cb("system_open") },
+                    --{ key = "s",                            cb = tree_cb("close") },
+                    { key = {"q"},                          cb = tree_cb("close") },
+                    --{ key = "g?",                           cb = tree_cb("toggle_help") },
+                    { key = "<BS>",                            action = "cd_dot",		action_cb = cd_dot_cb, }, -- run_file_command
+                },
+            },
+        },
+        renderer = {
+            group_empty = true,
+            indent_markers = { enable = true, icons = { corner = '└ ', edge = '│ ', none = '  ' } },
+            icons = {
+                glyphs = {
+                    folder = {
+                        arrow_closed = "", -- arrow when folder is closed
+                        arrow_open = "", -- arrow when folder is open
+                    },
+                },
+            },
+            highlight_opened_files = "all", --"none"`, `"icon"`, `"name"` or `"all"`
+            root_folder_modifier = ":~",
+        },
+        actions = {
+            use_system_clipboard = true,
+            change_dir = {
+                enable = false,
+                global = true,
+                restrict_above_cwd = false,
+            },
+        },
+        filters = {
+            dotfiles = true,
+        },
+    }
+    -- change nvim-tree background color (transparency)
+    vim.api.nvim_command("hi NvimTreeNormal guibg=none ctermbg=none guifg=none")
+    vim.api.nvim_command("hi NvimTreeStatusLine guibg=none ctermbg=none guifg=none")
+    vim.api.nvim_command("hi NvimTreeStatusLineNC guibg=none ctermbg=none guifg=none")
+    vim.api.nvim_command("hi NvimTreeNormalNC guibg=none ctermbg=none guifg=none")
+    --vim.api.nvim_command("hi NvimTreeVertSplit guibg=none ctermbg=none guifg=none")
+
+    -- change color for arrows in tree to light blue
+    vim.cmd([[ highlight NvimTreeIndentMarker guifg=#3FC5FF ]])
+    end,
+  },
+   #+END_SRC
+
+** targets.vim
+#+BEGIN_SRC lua
+-- {{{ text objects  << targets.vim >>
+vim.cmd[[
+" add '<>' in block
+autocmd User targets#mappings#user call targets#mappings#extend({
+    \ 'b': {
+        \'pair': [
+            \{'o':'(', 'c':')'},
+            \{'o':'[', 'c':']'},
+            \{'o':'{', 'c':'}'},
+            \{'o':'<', 'c':'>'},
+        \ ]
+    \},
+\})
+]]
+-- d/c/y  +  i/I/a/A  +  b               (默认为n向右搜索)
+-- d/c/y  +  i/I/a/A  +  a               (默认为n向右搜索)
+-- d/c/y  +  i/I/a/A  +  q               (默认为n向右搜索)
+-- d/c/y  +  2/3/4/...(可省略)  +  i/I/a/A  +  n/l(可省略)  +  b
+-- d/c/y  +  2/3/4/...(可省略)  +  i/I/a/A  +  n/l(可省略)  +  a
+-- d/c/y  +  2/3/4/...(可省略)  +  i/I/a/A  +  n/l(可省略)  +  q
+-- d/c/y  +  i/I/a/A  +  (/[/,/...
+-- d/c/y  +  i/I/a/A  +  "/'/`/...
+-- --b:block   q:quote    a:argument
+-- }}}
+#+END_SRC
+
+** iamcco/markdown-preview.nvim
+需安装:nodejs 和 yarn
+1.安装nodejs 和 yarn. 若不能预览markdown(通过:mess查看,有vim-node-rpc error)
+2.解决途径:通过系统 CMD 到该插件 app 目录下(\Vim\vimfiles\bundle\iamcco markdown-preview.nvim\app)执行 yarn install 即可使用.
+
+** dashboard header
+
+#+BEGIN_SRC lua
+local M = {}
+
+M.default1 = {
+	[[                               __                ]],
+	[[  ___     ___    ___   __  __ /\_\    ___ ___    ]],
+	[[ / _ `\  / __`\ / __`\/\ \/\ \\/\ \  / __` __`\  ]],
+	[[/\ \/\ \/\  __//\ \_\ \ \ \_/ |\ \ \/\ \/\ \/\ \ ]],
+	[[\ \_\ \_\ \____\ \____/\ \___/  \ \_\ \_\ \_\ \_\]],
+	[[ \/_/\/_/\/____/\/___/  \/__/    \/_/\/_/\/_/\/_/]],
+}
+
+M.default2 = {
+	[[ _______             ____   ____.__         ]],
+	[[ \      \   ____  ___\   \ /   /|__| _____  ]],
+	[[ /   |   \_/ __ \/  _ \   Y   / |  |/     \ ]],
+	[[/    |    \  ___(  <_> )     /  |  |  Y Y  \]],
+	[[\____|__  /\___  >____/ \___/   |__|__|_|  /]],
+	[[        \/     \/                        \/ ]],
+}
+
+M.dos_rebel = {
+	[[                                                                       ]],
+	[[  ██████   █████                   █████   █████  ███                  ]],
+	[[ ░░██████ ░░███                   ░░███   ░░███  ░░░                   ]],
+	[[  ░███░███ ░███   ██████   ██████  ░███    ░███  ████  █████████████   ]],
+	[[  ░███░░███░███  ███░░███ ███░░███ ░███    ░███ ░░███ ░░███░░███░░███  ]],
+	[[  ░███ ░░██████ ░███████ ░███ ░███ ░░███   ███   ░███  ░███ ░███ ░███  ]],
+	[[  ░███  ░░█████ ░███░░░  ░███ ░███  ░░░█████░    ░███  ░███ ░███ ░███  ]],
+	[[  █████  ░░█████░░██████ ░░██████     ░░███      █████ █████░███ █████ ]],
+	[[ ░░░░░    ░░░░░  ░░░░░░   ░░░░░░       ░░░      ░░░░░ ░░░░░ ░░░ ░░░░░  ]],
+	[[                                                                       ]],
+}
+
+
+M.rowan_cap = {
+	[[                                                    ]],
+	[[     dMMMMb  dMMMMMP .aMMMb  dMP dMP dMP dMMMMMMMMb ]],
+	[[    dMP dMP dMP     dMP"dMP dMP dMP amr dMP"dMP"dMP ]],
+	[[   dMP dMP dMMMP   dMP dMP dMP dMP dMP dMP dMP dMP  ]],
+	[[  dMP dMP dMP     dMP.aMP  YMvAP" dMP dMP dMP dMP   ]],
+	[[ dMP dMP dMMMMMP  VMMMP"    VP"  dMP dMP dMP dMP    ]],
+	[[                                                    ]],
+}
+
+M.isometric = {
+	[[                                                                                   ]],
+	[[     /\__\         /\  \         /\  \         /\__\          ___        /\__\     ]],
+	[[    /::|  |       /::\  \       /::\  \       /:/  /         /\  \      /::|  |    ]],
+	[[   /:|:|  |      /:/\:\  \     /:/\:\  \     /:/  /          \:\  \    /:|:|  |    ]],
+	[[  /:/|:|  |__   /::\~\:\  \   /:/  \:\  \   /:/__/  ___      /::\__\  /:/|:|__|__  ]],
+	[[ /:/ |:| /\__\ /:/\:\ \:\__\ /:/__/ \:\__\  |:|  | /\__\  __/:/\/__/ /:/ |::::\__\ ]],
+	[[ \/__|:|/:/  / \:\~\:\ \/__/ \:\  \ /:/  /  |:|  |/:/  / /\/:/  /    \/__/~~/:/  / ]],
+	[[     |:/:/  /   \:\ \:\__\    \:\  /:/  /   |:|__/:/  /  \::/__/           /:/  /  ]],
+	[[     |::/  /     \:\ \/__/     \:\/:/  /     \::::/__/    \:\__\          /:/  /   ]],
+	[[     /:/  /       \:\__\        \::/  /       ~~~~         \/__/         /:/  /    ]],
+	[[     \/__/         \/__/         \/__/                                   \/__/     ]],
+	[[                                                                                   ]],
+}
+
+M.ogre = {
+	[[                                     ]],
+	[[      __                _            ]],
+	[[   /\ \ \___  ___/\   /(_)_ __ ___   ]],
+	[[  /  \/ / _ \/ _ \ \ / | | '_ ` _ \  ]],
+	[[ / /\  |  __| (_) \ V /| | | | | | | ]],
+	[[ \_\ \/ \___|\___/ \_/ |_|_| |_| |_| ]],
+	[[                                     ]],
+}
+
+M.slant_relief = {
+	[[                                                                                                   ]],
+	[[ /\\\\\_____/\\\_______________________________/\\\________/\\\___________________________         ]],
+	[[ \/\\\\\\___\/\\\______________________________\/\\\_______\/\\\__________________________         ]],
+	[[ _\/\\\/\\\__\/\\\______________________________\//\\\______/\\\___/\\\_____________________       ]],
+	[[  _\/\\\//\\\_\/\\\_____/\\\\\\\\______/\\\\\_____\//\\\____/\\\___\///_____/\\\\\__/\\\\\__       ]],
+	[[   _\/\\\\//\\\\/\\\___/\\\/////\\\___/\\\///\\\____\//\\\__/\\\_____/\\\__/\\\///\\\\\///\\\_     ]],
+	[[    _\/\\\_\//\\\/\\\__/\\\\\\\\\\\___/\\\__\//\\\____\//\\\/\\\_____\/\\\_\/\\\_\//\\\__\/\\\     ]],
+	[[     _\/\\\__\//\\\\\\_\//\\///////___\//\\\__/\\\______\//\\\\\______\/\\\_\/\\\__\/\\\__\/\\\_   ]],
+	[[      _\/\\\___\//\\\\\__\//\\\\\\\\\\__\///\\\\\/________\//\\\_______\/\\\_\/\\\__\/\\\__\/\\\   ]],
+	[[       _\///_____\/////____\//////////_____\/////___________\///________\///__\///___\///___\///__ ]],
+	[[                                                                                                   ]],
+}
+
+M.ansi_shadow = {
+	[[                                                    ]],
+	[[ ███╗   ██╗███████╗ ██████╗ ██╗   ██╗██╗███╗   ███╗ ]],
+	[[ ████╗  ██║██╔════╝██╔═══██╗██║   ██║██║████╗ ████║ ]],
+	[[ ██╔██╗ ██║█████╗  ██║   ██║██║   ██║██║██╔████╔██║ ]],
+	[[ ██║╚██╗██║██╔══╝  ██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║ ]],
+	[[ ██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║ ]],
+	[[ ╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝ ]],
+	[[                                                    ]],
+}
+
+M.bloody = {
+	[[                                                     ]],
+	[[  ███▄    █ ▓█████  ▒█████   ██▒   █▓ ██▓ ███▄ ▄███▓ ]],
+	[[  ██ ▀█   █ ▓█   ▀ ▒██▒  ██▒▓██░   █▒▓██▒▓██▒▀█▀ ██▒ ]],
+	[[ ▓██  ▀█ ██▒▒███   ▒██░  ██▒ ▓██  █▒░▒██▒▓██    ▓██░ ]],
+	[[ ▓██▒  ▐▌██▒▒▓█  ▄ ▒██   ██░  ▒██ █░░░██░▒██    ▒██  ]],
+	[[ ▒██░   ▓██░░▒████▒░ ████▓▒░   ▒▀█░  ░██░▒██▒   ░██▒ ]],
+	[[ ░ ▒░   ▒ ▒ ░░ ▒░ ░░ ▒░▒░▒░    ░ ▐░  ░▓  ░ ▒░   ░  ░ ]],
+	[[ ░ ░░   ░ ▒░ ░ ░  ░  ░ ▒ ▒░    ░ ░░   ▒ ░░  ░      ░ ]],
+	[[    ░   ░ ░    ░   ░ ░ ░ ▒       ░░   ▒ ░░      ░    ]],
+	[[          ░    ░  ░    ░ ░        ░   ░         ░    ]],
+	[[                                 ░                   ]],
+	[[                                                     ]],
+}
+
+M.delta_corps_priest1 = {
+	[[                                                                   ]],
+	[[ ███▄▄▄▄      ▄████████  ▄██████▄   ▄█    █▄   ▄█    ▄▄▄▄███▄▄▄▄   ]],
+	[[ ███▀▀▀██▄   ███    ███ ███    ███ ███    ███ ███  ▄██▀▀▀███▀▀▀██▄ ]],
+	[[ ███   ███   ███    █▀  ███    ███ ███    ███ ███▌ ███   ███   ███ ]],
+	[[ ███   ███  ▄███▄▄▄     ███    ███ ███    ███ ███▌ ███   ███   ███ ]],
+	[[ ███   ███ ▀▀███▀▀▀     ███    ███ ███    ███ ███▌ ███   ███   ███ ]],
+	[[ ███   ███   ███    █▄  ███    ███ ███    ███ ███  ███   ███   ███ ]],
+	[[ ███   ███   ███    ███ ███    ███ ███    ███ ███  ███   ███   ███ ]],
+	[[  ▀█   █▀    ██████████  ▀██████▀   ▀██████▀  █▀    ▀█   ███   █▀  ]],
+	[[                                                                   ]],
+}
+
+M.elite = {
+	[[                                   ]],
+	[[  ▐ ▄ ▄▄▄ .       ▌ ▐·▪  • ▌ ▄ ·.  ]],
+	[[ •█▌▐█▀▄.▀·▪     ▪█·█▌██ ·██ ▐███▪ ]],
+	[[ ▐█▐▐▌▐▀▀▪▄ ▄█▀▄ ▐█▐█•▐█·▐█ ▌▐▌▐█· ]],
+	[[ ██▐█▌▐█▄▄▌▐█▌.▐▌ ███ ▐█▌██ ██▌▐█▌ ]],
+	[[ ▀▀ █▪ ▀▀▀  ▀█▄▀▪. ▀  ▀▀▀▀▀  █▪▀▀▀ ]],
+	[[                                   ]],
+}
+
+M.the_edge = {
+	[[                                       ]],
+	[[    ▄   ▄███▄   ████▄     ▄   ▄█ █▀▄▀█ ]],
+	[[     █  █▀   ▀  █   █      █  ██ █ █ █ ]],
+	[[ ██   █ ██▄▄    █   █ █     █ ██ █ ▄ █ ]],
+	[[ █ █  █ █▄   ▄▀ ▀████  █    █ ▐█ █   █ ]],
+	[[ █  █ █ ▀███▀           █  █   ▐    █  ]],
+	[[ █   ██                  █▐        ▀   ]],
+	[[                         ▐             ]],
+	[[                                       ]],
+}
+
+M.banner3 = {
+	[[                                                      ]],
+	[[ ##    ## ########  #######  ##     ## #### ##     ## ]],
+	[[ ###   ## ##       ##     ## ##     ##  ##  ###   ### ]],
+	[[ ####  ## ##       ##     ## ##     ##  ##  #### #### ]],
+	[[ ## ## ## ######   ##     ## ##     ##  ##  ## ### ## ]],
+	[[ ##  #### ##       ##     ##  ##   ##   ##  ##     ## ]],
+	[[ ##   ### ##       ##     ##   ## ##    ##  ##     ## ]],
+	[[ ##    ## ########  #######     ###    #### ##     ## ]],
+	[[                                                      ]],
+}
+
+M.colossal = {
+	[[                                                            ]],
+	[[ 888b    888                  888     888 d8b               ]],
+	[[ 8888b   888                  888     888 Y8P               ]],
+	[[ 88888b  888                  888     888                   ]],
+	[[ 888Y88b 888  .d88b.   .d88b. Y88b   d88P 888 88888b.d88b.  ]],
+	[[ 888 Y88b888 d8P  Y8b d88""88b Y88b d88P  888 888 "888 "88b ]],
+	[[ 888  Y88888 88888888 888  888  Y88o88P   888 888  888  888 ]],
+	[[ 888   Y8888 Y8b.     Y88..88P   Y888P    888 888  888  888 ]],
+	[[ 888    Y888  "Y8888   "Y88P"     Y8P     888 888  888  888 ]],
+	[[                                                            ]],
+}
+
+M.decimal = {
+	[[                       ]],
+	[[ 78 101 111 86 105 109 ]],
+	[[                       ]],
+}
+
+M.def_leppard = {
+	[[                                                                         ]],
+	[[                               :                                         ]],
+	[[ L.                     ,;    t#,                                        ]],
+	[[ EW:        ,ft       f#i    ;##W.              t                        ]],
+	[[ E##;       t#E     .E#t    :#L:WE              Ej            ..       : ]],
+	[[ E###t      t#E    i#W,    .KG  ,#D  t      .DD.E#,          ,W,     .Et ]],
+	[[ E#fE#f     t#E   L#D.     EE    ;#f EK:   ,WK. E#t         t##,    ,W#t ]],
+	[[ E#t D#G    t#E :K#Wfff;  f#.     t#iE#t  i#D   E#t        L###,   j###t ]],
+	[[ E#t  f#E.  t#E i##WLLLLt :#G     GK E#t j#f    E#t      .E#j##,  G#fE#t ]],
+	[[ E#t   t#K: t#E  .E#L      ;#L   LW. E#tL#i     E#t     ;WW; ##,:K#i E#t ]],
+	[[ E#t    ;#W,t#E    f#E:     t#f f#:  E#WW,      E#t    j#E.  ##f#W,  E#t ]],
+	[[ E#t     :K#D#E     ,WW;     f#D#;   E#K:       E#t  .D#L    ###K:   E#t ]],
+	[[ E#t      .E##E      .D#;     G#t    ED.        E#t :K#t     ##D.    E#t ]],
+	[[ ..         G#E        tt      t     t          E#t ...      #G      ..  ]],
+	[[             fE                                 ,;.          j           ]],
+	[[              ,                                                          ]],
+	[[                                                                         ]],
+}
+
+M.larry_3d = {
+	[[                                                     ]],
+	[[  __  __                 __  __                      ]],
+	[[ /\ \/\ \               /\ \/\ \  __                 ]],
+	[[ \ \ `\\ \     __    ___\ \ \ \ \/\_\    ___ ___     ]],
+	[[  \ \ , ` \  /'__`\ / __`\ \ \ \ \/\ \ /' __` __`\   ]],
+	[[   \ \ \`\ \/\  __//\ \L\ \ \ \_/ \ \ \/\ \/\ \/\ \  ]],
+	[[    \ \_\ \_\ \____\ \____/\ `\___/\ \_\ \_\ \_\ \_\ ]],
+	[[     \/_/\/_/\/____/\/___/  `\/__/  \/_/\/_/\/_/\/_/ ]],
+	[[                                                     ]],
+}
+
+M.lean = {
+	[[                                                                  ]],
+	[[     _/      _/                      _/      _/  _/               ]],
+	[[    _/_/    _/    _/_/      _/_/    _/      _/      _/_/_/  _/_/  ]],
+	[[   _/  _/  _/  _/_/_/_/  _/    _/  _/      _/  _/  _/    _/    _/ ]],
+	[[  _/    _/_/  _/        _/    _/    _/  _/    _/  _/    _/    _/  ]],
+	[[ _/      _/    _/_/_/    _/_/        _/      _/  _/    _/    _/   ]],
+	[[                                                                  ]],
+}
+
+M.morse = {
+	[[                     ]],
+	[[ -. . --- ...- .. -- ]],
+	[[                     ]],
+}
+
+M.sharp = {
+	[[                                                                       ]],
+	[[                                                                     ]],
+	[[       ████ ██████           █████      ██                     ]],
+	[[      ███████████             █████                             ]],
+	[[      █████████ ███████████████████ ███   ███████████   ]],
+	[[     █████████  ███    █████████████ █████ ██████████████   ]],
+	[[    █████████ ██████████ █████████ █████ █████ ████ █████   ]],
+	[[  ███████████ ███    ███ █████████ █████ █████ ████ █████  ]],
+	[[ ██████  █████████████████████ ████ █████ █████ ████ ██████ ]],
+	[[                                                                       ]],
+}
+
+    header = {
+      [[                               ]],
+      [[                               ]],
+      [[                               ]],
+      [[                               ]],
+      [[                               ]],
+      [[                               ]],
+      [[                               ]],
+      [[   ▄████▄              ▒▒▒▒▒   ]],
+      [[  ███▄█▀              ▒ ▄▒ ▄▒  ]],
+      [[ ▐████     █  █  █   ▒▒▒▒▒▒▒▒▒ ]],
+      [[  █████▄             ▒▒▒▒▒▒▒▒▒ ]],
+      [[   ▀████▀            ▒ ▒ ▒ ▒ ▒ ]],
+      [[                               ]],
+      [[                               ]],
+      [[                               ]],
+      [[                               ]],
+    },
+
+        header = {
+            [[                                                                                   ]],
+            [[                                                                                   ]],
+            [[                                                                                   ]],
+            [[ =================     ===============     ===============   ========  ========    ]],
+            [[ \\ . . . . . . .\\   //. . . . . . .\\   //. . . . . . .\\  \\. . .\\// . . //    ]],
+            [[ ||. . ._____. . .|| ||. . ._____. . .|| ||. . ._____. . .|| || . . .\/ . . .||    ]],
+            [[ || . .||   ||. . || || . .||   ||. . || || . .||   ||. . || ||. . . . . . . ||    ]],
+            [[ ||. . ||   || . .|| ||. . ||   || . .|| ||. . ||   || . .|| || . | . . . . .||    ]],
+            [[ || . .||   ||. _-|| ||-_ .||   ||. . || || . .||   ||. _-|| ||-_.|\ . . . . ||    ]],
+            [[ ||. . ||   ||-'  || ||  `-||   || . .|| ||. . ||   ||-'  || ||  `|\_ . .|. .||    ]],
+            [[ || . _||   ||    || ||    ||   ||_ . || || . _||   ||    || ||   |\ `-_/| . ||    ]],
+            [[ ||_-' ||  .|/    || ||    \|.  || `-_|| ||_-' ||  .|/    || ||   | \  / |-_.||    ]],
+            [[ ||    ||_-'      || ||      `-_||    || ||    ||_-'      || ||   | \  / |  `||    ]],
+            [[ ||    `'         || ||         `'    || ||    `'         || ||   | \  / |   ||    ]],
+            [[ ||            .===' `===.         .==='.`===.         .===' /==. |  \/  |   ||    ]],
+            [[ ||         .=='   \_|-_ `===. .==='   _|_   `===. .===' _-|/   `==  \/  |   ||    ]],
+            [[ ||      .=='    _-'    `-_  `='    _-'   `-_    `='  _-'   `-_  /|  \/  |   ||    ]],
+            [[ ||   .=='    _-'          '-__\._-'         '-_./__-'         `' |. /|  |   ||    ]],
+            [[ ||.=='    _-'                                                     `' |  /==.||    ]],
+            [[ =='    _-'                        N E O V I M                         \/   `==    ]],
+            [[ \   _-'                                                                `-_   /    ]],
+            [[  `''                                                                      ``'     ]],
+            [[                                                                                   ]],
+        }, --your header
+  local header = {
+    "                     ______________               ",
+    "                    /             /|              ",
+    "                   /             / |              ",
+    "                  /____________ /  |              ",
+    "                 | ___________ |   |              ",
+    "                 ||$ nvim █   ||   |              ",
+    "                 ||           ||   |              ",
+    "                 ||           ||   |              ",
+    "                 ||___________||   |              ",
+    "                 |   _______   |  /               ",
+    "                /|  (_______)  | /                ",
+    "               ( |_____________|/                 ",
+    "               \\                                 ",
+    "            .=======================.             ",
+    "            | ::::::::::::::::  ::: |             ",
+    "            | ::::::::::::::[]  ::: |             ",
+    "            |   -----------     ::: |             ",
+    "            `-----------------------`             ",
+  }
+return M
+
+ header ={
+       [[                           ]],
+       [[                           ]],
+       [[  o                        ]],
+       [[   o   ^__^                ]],
+       [[    o  (oo)\_______        ]],
+       [[       (__)\       )\/\    ]],
+       [[           ||----w |       ]],
+       [[           ||     ||       ]],
+       [[                           ]],
+       [[                           ]],
+ },
+vim.g.dashboard_custom_header = {
+       "            :h-                                  Nhy`               ",
+       "           -mh.                           h.    `Ndho               ",
+       "           hmh+                          oNm.   oNdhh               ",
+       "          `Nmhd`                        /NNmd  /NNhhd               ",
+       "          -NNhhy                      `hMNmmm`+NNdhhh               ",
+       "          .NNmhhs              ```....`..-:/./mNdhhh+               ",
+       "           mNNdhhh-     `.-::///+++////++//:--.`-/sd`               ",
+       "           oNNNdhhdo..://++//++++++/+++//++///++/-.`                ",
+       "      y.   `mNNNmhhhdy+/++++//+/////++//+++///++////-` `/oos:       ",
+       " .    Nmy:  :NNNNmhhhhdy+/++/+++///:.....--:////+++///:.`:s+        ",
+       " h-   dNmNmy oNNNNNdhhhhy:/+/+++/-         ---:/+++//++//.`         ",
+       " hd+` -NNNy`./dNNNNNhhhh+-://///    -+oo:`  ::-:+////++///:`        ",
+       " /Nmhs+oss-:++/dNNNmhho:--::///    /mmmmmo  ../-///++///////.       ",
+       "  oNNdhhhhhhhs//osso/:---:::///    /yyyyso  ..o+-//////////:/.      ",
+       "   /mNNNmdhhhh/://+///::://////     -:::- ..+sy+:////////::/:/.     ",
+       "     /hNNNdhhs--:/+++////++/////.      ..-/yhhs-/////////::/::/`    ",
+       "       .ooo+/-::::/+///////++++//-/ossyyhhhhs/:///////:::/::::/:    ",
+       "       -///:::::::////++///+++/////:/+ooo+/::///////.::://::---+`   ",
+       "       /////+//++++/////+////-..//////////::-:::--`.:///:---:::/:   ",
+       "       //+++//++++++////+++///::--                 .::::-------::   ",
+       "       :/++++///////////++++//////.                -:/:----::../-   ",
+       "       -/++++//++///+//////////////               .::::---:::-.+`   ",
+       "       `////////////////////////////:.            --::-----...-/    ",
+       "        -///://////////////////////::::-..      :-:-:-..-::.`.+`    ",
+       "         :/://///:///::://::://::::::/:::::::-:---::-.-....``/- -   ",
+       "           ::::://::://::::::::::::::----------..-:....`.../- -+oo/ ",
+       "            -/:::-:::::---://:-::-::::----::---.-.......`-/.      ``",
+       "           s-`::--:::------:////----:---.-:::...-.....`./:          ",
+       "          yMNy.`::-.--::..-dmmhhhs-..-.-.......`.....-/:`           ",
+       "         oMNNNh. `-::--...:NNNdhhh/.--.`..``.......:/-              ",
+       "        :dy+:`      .-::-..NNNhhd+``..`...````.-::-`                ",
+       "                        .-:mNdhh:.......--::::-`                    ",
+       "                           yNh/..------..`                          ",
+       "                                                                    ",
+}
+
+#+END_SRC
+
+** Shatur/neovim-session-manager
+   #+BEGIN_SRC lua
+  --{
+    "Shatur/neovim-session-manager",
+    cmd = "SessionManager",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    init = function()
+    require('session_manager').setup({
+        --sessions_dir = require('plenary.path'):new(vim.fn.stdpath('data'), 'sessions'), -- 'C:/Users/ThinkPad/AppData/Local/nvim-data/sessions'
+        sessions_dir = "C:/Users/ThinkPad/AppData/Local/nvim-data/Maxl/SessionManager_temp",
+        path_replacer = '__', -- The character to which the path separator will be replaced for session files.
+        colon_replacer = '++', -- The character to which the colon symbol will be replaced for session files.
+        autoload_mode = require('session_manager.config').AutoloadMode.Disabled, -- Define what to do when Neovim is started without arguments. Possible values: Disabled, CurrentDir, LastSession
+        autosave_last_session = true, -- Automatically save last session on exit and on session switch.
+        autosave_ignore_not_normal = true, -- Plugin will not save a session when no buffers are opened, or all of them aren't writable or listed.
+        autosave_ignore_filetypes = { -- All buffers of these file types will be closed before the session is saved.
+          'gitcommit',
+          'gitrebase',
+          'neo-tree',
+        },
+        autosave_only_in_session = false, -- Always autosaves session. If true, only autosaves after a session is active.
+        max_path_length = 80,  -- Shorten the display path if length exceeds this threshold. Use 0 if don't want to shorten the path at all.
+    })
+    end,
+  --},
+   #+END_SRC
+
+** matlib_ls
+   #+BEGIN_SRC lua
+    --[[ require('lspconfig').matlab_ls.setup {
+        capabilities = require("cmp_nvim_lsp").default_capabilities(vim.lsp.protocol.make_client_capabilities()),
+        settings = {
+            matlab = {
+              indexWorkspace = false,
+              -- installPath = "D:/Program Files/MATLAB/R2016b",
+    	      installPath = "F:/Program Files/MATLAB/R2022a",
+              matlabConnectionTiming = "onStart",
+              telemetry = true
+            },
+        },
+    } ]]
+    -- matlab LSP
+    require('lspconfig').matlab_ls.setup {
+      filetypes = { 'matlab' },
+      root_dir = function(fname)
+        return require "lspconfig/util".find_git_ancestor(fname) or vim.fn.getcwd()
+      end,
+      -- single_file_support = false,
+      settings = {
+        matlab = {
+          indexWorkspace = false,
+          installPath = '',
+           -- installPath = "D:/Program Files/MATLAB/R2016b",
+    	  -- installPath = "F:\\Program Files\\MATLAB\\R2022a",
+          matlabConnectionTiming = 'onStart',
+          telemetry = true,
+          documentFormattingProvider = true,
+          signatureHelpProvider=true,
+          hoverProvider=true,
+          completionProvider=true,
+          codeActionProvider=true,
+          documentSymbol=true,
+          publishDiagnostics=true,
+        },
+      },
+      handlers = {
+        ['workspace/configuration'] = function(_, _, ctx)
+          local client = vim.lsp.get_client_by_id(ctx.client_id)
+          return { client.config.settings.matlab }
+        end,
+      },
+    }
+   #+END_SRC
+
+** leap.nvim and eyeliner.nvim
+   #+BEGIN_SRC lua
+-- lazy
+  {
+    "ggandor/leap.nvim",
+    keys = {"r"},
+    config = function()
+        local leap =require('leap')
+        leap.opts.highlight_unlabeled_phase_one_targets = true
+        vim.api.nvim_command("hi LeapBackdrop guifg=#737994") --dim color
+        -- vim.api.nvim_set_hl(0, 'LeapBackdrop', { link = 'Comment' }) -- or some grey
+	    leap.opts.highlight_unlabeled_phase_one_targets = true
+	    leap.opts.safe_labels = {}
+	    leap.opts.labels = { 'a', 'r', 's', 't', 'n', 'e', 'i', 'o', 'w', 'f', 'u', 'y', 'd', 'h' }
+        neomap({"n", "x", "o"}, "r", function ()
+            local current_window = vim.fn.win_getid()
+            leap.leap { target_windows = { current_window } }
+        end)
+    end,
+  },
+  {
+    "jinh0/eyeliner.nvim",
+    keys = {"f", "F", "t", "T"},
+    config = function()
+    require'eyeliner'.setup {
+      highlight_on_key = true, -- show highlights only after keypress
+      dim = true,              -- dim all other characters if set to true (recommended!)
+    }
+    end,
+  },
+
+-- highlihgt config
+if vim.fn.exists('&bg') and vim.fn.eval('&bg') == 'dark' then
+    -- eyeliner color
+    vim.api.nvim_set_hl(0, 'EyelinerPrimary', { fg='#b5e395', bold = true, underline = false })
+    vim.api.nvim_set_hl(0, 'EyelinerSecondary', { fg='#d73a4a', underline = false })
+elseif vim.fn.exists('&bg') and vim.fn.eval('&bg') == 'light' then
+    -- eyeliner color
+    vim.api.nvim_set_hl(0, 'EyelinerPrimary', { fg='#000000', bold = true, underline = false })
+    vim.api.nvim_set_hl(0, 'EyelinerSecondary', { fg='#e43542', underline = false })
+end
+   #+END_SRC
+
+** leaderf
+   shortcut:
+    <C-R> : switch between fuzzy search mode and regex mode.
+    <C-F> : switch between full path search mode and name only search mode.
+    <Tab> : switch to normal mode.
+
+    <C-t> : open in new tabpage.
+    <C-]> : open in vertical split window.
+
+    <C-S> : select multiple files.
+
+
+** telescope
+   #+BEGIN_SRC lua
+-- {{{ nvim-telescope/telescope.nvim
+  {
+    "nvim-telescope/telescope.nvim",
+    cmd = { "Telescope" },
+	keys = {
+		{ "<localleader>fg", mode = { "n" }, "<cmd>Telescope find_files<cr>", desc = "File" },
+		{ "<localleader>fb", mode = { "n" }, ":Telescope file_browser path=:/<left><left>", desc = "File Browser" },
+		{ "<localleader>ff", mode = { "n" }, "<cmd>Telescope live_grep<cr>", desc = "Fuzzy word" },
+		{ "<localleader>fc", mode = { "n" }, "<cmd>Telescope command_history<cr>", desc = "Command History" },
+		{ "<localleader>fr", mode = { "n" }, "<cmd>Telescope oldfiles<cr>", desc = "Recently Files" },
+		{ "<localleader>fl", mode = { "n" }, "<cmd>Telescope current_buffer_fuzzy_find<cr>", desc = "Line" },
+		{ "<localleader>fs", mode = { "n" }, "<cmd>Telescope search_history<cr>", desc = "Search History" },
+	},
+    dependencies = {
+        {
+        "nvim-telescope/telescope-file-browser.nvim",
+        config =function()
+        require("telescope").load_extension "file_browser"
+        end,
+        },
+        { "nvim-lua/plenary.nvim" },
+    },
+    config = function()
+    require("telescope").setup {
+        defaults = {
+            initial_mode = 'normal',
+            prompt_prefix = " ",
+            selection_caret = " ",
+            path_display = { "smart" },
+            dynamic_preview_title = true,
+        },
+        pickers = {
+            find_files = {
+            hidden = true,
+            --find_command = { "fd", "f" },
+            find_command = { "rg", "--files" },
+            mappings = {
+                n = {
+                    ["cd"] = function(prompt_bufnr)
+                    local selection = require("telescope.actions.state").get_selected_entry()
+                    local dir = vim.fn.fnamemodify(selection.path, ":p:h")
+                    require("telescope.actions").close(prompt_bufnr)
+                    -- Depending on what you want put `cd`, `lcd`, `tcd`
+                    vim.cmd(string.format("silent lcd %s", dir))
+                end
+                }
+            }
+            },
+       },
+        extensions = {
+            file_browser = {
+            theme = "ivy",
+            hijack_netrw = true,
+            },
+        },
+    }
+    end,
+  },
+-- }}}
+   #+END_SRC
+
+** mhinz/vim-startify
+   #+BEGIN_SRC lua
+-- {{{ mhinz/vim-startify
+  {
+    "mhinz/vim-startify",
+    cmd = "Startify",
+    config = function()
+    vim.g.startify_files_number = 16  -- 起始页显示的列表长度
+    vim.api.nvim_command("hi StartifyBracket ctermfg=10 guifg=#444B6A")
+    vim.api.nvim_command("hi StartifyNumber ctermfg=10 guifg=#FF9E64")
+    vim.api.nvim_command("hi StartifyPath ctermfg=10 guifg=#786591")
+    vim.api.nvim_command("hi StartifySlash ctermfg=10 guifg=#786591")
+    vim.api.nvim_command("hi StartifySection ctermfg=10 guifg=#7AA2F7")
+    vim.api.nvim_command("hi StartifyHeader ctermfg=10 guifg=#8687b0")
+    vim.api.nvim_command("hi StartifyFooter ctermfg=10 guifg=#F7768E")
+    vim.api.nvim_command("hi StartifySpecial ctermfg=10 guifg=#444B6A")
+    vim.g.ascii_neovim = {
+      '                                                                   ',
+      '                                                                   ',
+      '                                                                   ',
+      '                                                                   ',
+      '                                                                   ',
+      '            ,                                                      ',
+      '           / ,,_  ."|                                              ',
+      '         [[| /]]]]/_."                                             ',
+      '       ]]]]` "[["  ".                                              ',
+      '     [[[[[    _   ;,                                               ',
+      '  ,]]]]]]    /o`  ` ;)                                             ',
+      ' [[[[[[   /           (                                            ',
+      ' ]]]]]]   |                      ___________________________       ',
+      '[[[[[[[[                        /                           |      ',
+      ']]]]]]]]]   ".__      _  |     /                            |      ',
+      '[[[[[[[[       /`._  (_ /     |     Still waters run deep!  |      ',
+      ' ]]]]]]"      |    //___/   --=:                            |      ',
+      ' `[[[[`       |     `--`       |                            |      ',
+      '  ]]]`                          ____________________________/      ',
+    }
+    vim.g.startify_custom_footer = 'startify#pad(g:ascii_neovim)'
+
+    -- show startify icon
+    function _G.webDevIcons(path)
+      local filename = vim.fn.fnamemodify(path, ':t')
+      local extension = vim.fn.fnamemodify(path, ':e')
+      return require'nvim-web-devicons'.get_icon(filename, extension, { default = true })
+    end
+
+    vim.cmd[[
+    function! StartifyEntryFormat() abort
+      return 'v:lua.webDevIcons(absolute_path) . " " . entry_path'
+    endfunction
+    ]]
+
+    -- dark & light colorscheme
+    if vim.o.background == 'dark' then
+        vim.api.nvim_command("hi StartifyFile ctermfg=10 guifg=#9ECE6A")
+    elseif vim.o.background == 'light' then
+        vim.api.nvim_command("hi StartifyFile ctermfg=10 guifg=#12970e")
+    end
+    end,
+  },
+-- }}}
+   #+END_SRC
+
+** orgmode
+   #+BEGIN_SRC lua
+-- {{{ nvim-telescope/telescope.nvim
+-- org-colors-doom-one
+    vim.api.nvim_set_hl(0, "@org.headline.level1", { fg = "#51afef" })
+    vim.api.nvim_set_hl(0, "@org.headline.level2", { fg = "#c678dd" })
+    vim.api.nvim_set_hl(0, "@org.headline.level3", { fg = "#98be65" })
+    vim.api.nvim_set_hl(0, "@org.headline.level4", { fg = "#da8548" })
+    vim.api.nvim_set_hl(0, "@org.headline.level5", { fg = "#5699af" })
+    vim.api.nvim_set_hl(0, "@org.headline.level6", { fg = "#a9a1e1" })
+    vim.api.nvim_set_hl(0, "@org.headline.level7", { fg = "#46d9ff" })
+    vim.api.nvim_set_hl(0, "@org.headline.level8", { fg = "#ff6c6b" })
+-- }}}
+   #+END_SRC
+
+
+** nvim-cmp
+   #+BEGIN_SRC lua
+-- {{{ hrsh7th/nvim-cmp
+    {
+        "hrsh7th/nvim-cmp",
+        event = { "InsertEnter", "CmdlineEnter" },
+        dependencies = {
+            { "L3MON4D3/LuaSnip",
+              config = function()
+              require("luasnip/loaders/from_vscode").lazy_load({ paths = {"C:/Users/ThinkPad/AppData/Local/nvim-data/Maxl/friendly-snippets"}})
+              end,
+              init = function()
+              neomap("n", "<leader>rsm", ":<C-U>e C:/Users/ThinkPad/AppData/Local/nvim-data/Maxl/friendly-snippets/snippets/add_snippets/matlab.json<CR>", { desc = 'Snippets: [M]atlab' })
+              neomap("n", "<leader>rsp", ":<C-U>e C:/Users/ThinkPad/AppData/Local/nvim-data/Maxl/friendly-snippets/snippets/python/Maxl_python.json<CR>", { desc = 'Snippets: [P]ython' })
+              neomap("n", "<leader>rso", ":<C-U>e C:/Users/ThinkPad/AppData/Local/nvim-data/Maxl/friendly-snippets/snippets/org.json<CR>", { desc = 'Snippets: [O]rg' })
+              neomap("n", "<leader>rsl", ":<C-U>e C:/Users/ThinkPad/AppData/Roaming/Code/User/snippets/latex.json<CR>", { desc = 'Snippets: [L]aTeX' })
+              end,
+            },
+            { "hrsh7th/cmp-nvim-lsp" },
+            { "hrsh7th/cmp-buffer" },
+            { "hrsh7th/cmp-path" },
+            { "hrsh7th/cmp-emoji" },
+            { "hrsh7th/cmp-calc" },
+            { "mstanciu552/cmp-matlab" },
+            { "lukas-reineke/cmp-under-comparator" },
+            { "ray-x/cmp-treesitter" },
+            { "saadparwaiz1/cmp_luasnip" },
+            { "onsails/lspkind.nvim",
+                branch = "master",
+                commit = "c68b3a0",
+                config = function()
+                    local lspkind_icons = require('lspkind').presets['default']
+                    lspkind_icons['Constructor']   = '  '-- 
+                    lspkind_icons['Field']         = '  '-- ⌘ 
+                    lspkind_icons['Interface']     = ' ﰮ '
+                    lspkind_icons['Unit']          = '  '
+                    lspkind_icons['Snippet']       = '  '-- ✂️   
+                    lspkind_icons['Reference']     = '  '
+                    lspkind_icons['Struct']        = ' פּ '-- 
+                    lspkind_icons['Event']         = '  '
+                    lspkind_icons['TypeParameter'] = '  '
+                    lspkind_icons['Text']          = '  '
+                    lspkind_icons['Method']        = '  '
+                    lspkind_icons['Function']      = ' ƒ '-- ƒ
+                    lspkind_icons['Variable']      = '  '
+                    lspkind_icons['Class']         = ' ﴯ '
+                    lspkind_icons['Module']        = '  '
+                    lspkind_icons['Property']      = ' ﰠ '
+                    lspkind_icons['Value']         = '  '
+                    lspkind_icons['Enum']          = '  '
+                    lspkind_icons['Keyword']       = '  '
+                    lspkind_icons['Color']         = '  '
+                    lspkind_icons['File']          = '  '
+                    lspkind_icons['Folder']        = '  '
+                    lspkind_icons['EnumMember']    = '  '
+                    lspkind_icons['Constant']      = '  '
+                    lspkind_icons['Operator']      = '  '
+                    -- treesitter
+                    lspkind_icons['String']          = '  ' -- 
+                    lspkind_icons['KeywordOperator'] = '  '
+                    lspkind_icons['Error']           = '  '
+                    lspkind_icons['Comment']         = ' 󰆉 ' -- 
+                    lspkind_icons['Boolean']         = '  ' -- 
+                    lspkind_icons['Conditional']     = '  '
+                    lspkind_icons['KeywordReturn']   = ' 󰌑 '
+                    lspkind_icons['Repeat']          = ' 󰑖 '
+                    lspkind_icons['ConstantBuiltin'] = '  ' -- 
+                    lspkind_icons['Number']          = '  '
+                    lspkind_icons['Float']           = '  '
+                    lspkind_icons['FunctionCall']    = '  '
+                    lspkind_icons['KeywordFunction'] = '  '
+                    lspkind_icons['StringEscape']    = ' 󱔁 '
+                    lspkind_icons['Spell']           = ' 暈'
+                    lspkind_icons["KeywordConditional"]  = '  '
+                    lspkind_icons["KeywordRepeat"]       = ' 凌' -- 北
+                    lspkind_icons['Orgtsblock']          = ' ⬛'
+                    lspkind_icons['Orgtsheadlinelevel1'] = ' ◉ '
+                    lspkind_icons['Orgtsheadlinelevel2'] = ' ◉ '
+                    lspkind_icons['Orgtsheadlinelevel3'] = ' ◉ '
+                    lspkind_icons['Orgtsheadlinelevel4'] = ' ◉ '
+                    lspkind_icons['Orgtsheadlinelevel5'] = ' ◉ '
+                    lspkind_icons['Orgtsheadlinelevel6'] = ' ◉ '
+                    lspkind_icons['Orgtsheadlinelevel7'] = ' ◉ '
+                    lspkind_icons['Orgtsheadlinelevel8'] = ' ◉ '
+                    lspkind_icons['Orgtscheckbox']        = '  '
+                    lspkind_icons['Orgtscheckboxchecked'] = '  '
+                end,
+            },
+            { "dmitmel/cmp-cmdline-history" },
+            {
+                "hrsh7th/cmp-cmdline",
+                config = function()
+                    local cmp = require'cmp'
+                    require("cmp").setup.cmdline({ "/", "?" }, {
+                        mapping = require("cmp").mapping.preset.cmdline({
+                            ['<Tab>'] = cmp.mapping(cmp.mapping.confirm({ select = true }), { 'i', 'c' }),
+                        }),
+                        sources = require("cmp").config.sources({
+                            { name = "buffer", keyword_length = 1 },
+                            { name = 'cmdline_history' },
+                        }),
+                    })
+                    require("cmp").setup.cmdline(":", {
+                        mapping = require("cmp").mapping.preset.cmdline({
+                            ['<Tab>'] = cmp.mapping(cmp.mapping.confirm({ select = true }), { 'i', 'c' }),
+                        }),
+                        sources = require("cmp").config.sources({
+                            { name = "path", keyword_length = 1 },
+                            { name = "cmdline", keyword_length = 1 },
+                            { name = 'cmdline_history' },
+                        }),
+                    })
+                end,
+            },
+            {
+                "uga-rosa/cmp-dictionary",
+                branch = "main",
+                commit = "93f3e2c",
+                config = function()
+                    require("cmp_dictionary").setup({
+                        dic = {
+                            --["*"] = { "C:/Users/ThinkPad/AppData/Local/nvim-data/Maxl/Directionary-8813.dic" },
+                            ["*"] = { "C:/Users/ThinkPad/AppData/Local/nvim-data/Maxl/Directionary-69903.dic" },
+                        },
+                        exact = 2,
+                        first_case_insensitive = true,
+                        document = false,
+                        document_command = "wn %s -over",
+                        async = true,     --If you are using a very large dictionary and the body operation is blocked, try 'true'
+                        max_items = -1,   --This is the maximum number of candidates that this source will return to the nvim-cmp body. -1 means no limit.
+                        capacity = 5,
+                        debug = false,
+                    })
+                    --require("cmp_dictionary").update() -- THIS
+                    vim.cmd("CmpDictionaryUpdate")
+                end,
+            },
+        },
+        config = function()
+            require 'luasnip'.config.setup {}
+            local cmp = require('cmp')
+            local lspkind = require('lspkind')
+            local source_mapping = {
+                nvim_lsp        = ' ﲳ ', --[LSP]
+                path            = '  ', --[PATH] 🖫
+                luasnip         = '  ',
+                buffer          = ' ﬘ ', --[BUF]
+                calc            = '  ', --[CALC] 
+                emoji           = ' ﭂ ', --[EMOJI] 😄
+                cmp_matlab      = '[]', --[MAT] [M]
+                dictionary      = '  ', --[Dict] 
+                treesitter      = '  ', --[TS] 
+                orgmode         = '  ', --[Org]
+                cmdline         = ' ﰩ ', -- ﯦ    ﰩ ﳺ
+                cmdline_history = '  ',
+                -- latex_symbols = '[TEX]',
+                -- nuspell       = '[SPELL]',
+                -- spell         = '暈[SPELL]',
+            }
+            cmp.setup({
+                completion = {
+                    completeopt = "menu,menuone,noinsert",
+                },
+                window = {
+                    completion = {
+                        side_padding = 0,
+                        col_offset = -4,
+                        -- border = "rounded",
+                        -- border = { "╭", " ", "╮", "│", "╯", "─", "╰", "│" },
+                        border = { "╭", " ", "╮", "│", "╯", " ", "╰", "│" },
+                        scrollbar = true,
+                        winhighlight = "Normal:Pmenu,FloatBorder:Pmenu,CursorLine:PmenuSel,Search:None",
+                        -- winhighlight = "FloatBorder:FloatBorder,CursorLine:CursorLine",
+                    },
+                    documentation = {
+                        max_width = 50,
+                        -- border = "rounded",
+                        border = { "┌", " ", "┐", "│", "┘", " ", "└", "│" },
+                        scrollbar = true,
+                        winhighlight = "Normal:Pmenu,FloatBorder:Pmenu,CursorLine:PmenuSel,Search:None",
+                        -- winhighlight = "Normal:CmpPmenu,FloatBorder:FloatBorder,CursorLine:PmenuSel,Search:None",
+                    },
+                },
+                snippet = {
+                    expand = function(args)
+                        require('luasnip').lsp_expand(args.body)
+                    end,
+                },
+                sorting = {
+                    priority_weight = 2,
+                    comparators = {
+                        require("cmp-under-comparator").under,
+                        cmp.config.compare.kind,
+                        cmp.config.compare.sort_text,
+                        cmp.config.compare.length,
+                        cmp.config.compare.order,
+                    },
+                },
+                mapping = cmp.mapping.preset.insert({
+                    ["<C-k>"] = cmp.mapping(cmp.mapping.select_prev_item(), { "i", "c" }),
+                    ["<C-j>"] = cmp.mapping(cmp.mapping.select_next_item(), { "i", "c" }),
+                    ["<C-b>"] = cmp.mapping(cmp.mapping.scroll_docs(-4), { "i", "c" }),  -- ["<C-u>"]
+                    ["<C-f>"] = cmp.mapping(cmp.mapping.scroll_docs(4), { "i", "c" }),  -- ["<C-d>"]
+                    ["<C-c>"] = cmp.mapping { i = cmp.mapping.abort(), c = cmp.mapping.close(), },
+                    ['<CR>'] = cmp.mapping.confirm { select = true },
+
+                    ["<Tab>"] = cmp.mapping(function(fallback)
+                        if cmp.visible() then
+                            cmp.confirm({ behavior = cmp.ConfirmBehavior.Insert, select = true })
+                        else
+                            fallback()
+                        end
+                    end, { "i", "s" }
+                    ),
+
+                    -- move in snippet (expansion locations)
+                    ['<C-l>'] = cmp.mapping(function()
+                      if require 'luasnip'.expand_or_locally_jumpable() then
+                        require 'luasnip'.expand_or_jump()
+                      end
+                    end, { 'i', 's' }),
+                    ['<C-h>'] = cmp.mapping(function()
+                      if require 'luasnip'.locally_jumpable(-1) then
+                        require 'luasnip'.jump(-1)
+                      end
+                    end, { 'i', 's' }),
+
+                }),
+                formatting = {
+                    fields = { "kind", "abbr", "menu" },
+                    -- fields = { "abbr", "kind", "menu" },
+                    maxwidth = 60,
+                    maxheight = 10,
+                    format = function(entry, vim_item)
+                        vim_item.kind = lspkind.symbolic(vim_item.kind, {mode = "symbol"})
+                        vim_item.menu = source_mapping[entry.source.name]
+                        -- vim_item.kind = string.format('%s %s', lspkind.symbolic(vim_item.kind, {mode = "symbol"}), vim_item.kind)
+                        -- vim_item.abbr = string.sub(vim_item.abbr, 1, maxwidth)
+                        function Trim(text)
+                            local max = 40
+                            if text and text:len() > max then
+                                text = text:sub(1,max) .. "..."
+                            end
+                            return text
+                        end
+                        vim_item.abbr = Trim(vim_item.abbr)
+                        -- vim_item.abbr = vim_item.abbr:match("[^(]+")
+                        return vim_item
+                    end,
+                },
+                sources = cmp.config.sources({
+                    { name = 'nvim_lsp' },
+                    { name = 'path' },
+                    { name = 'luasnip' },
+                    { name = 'buffer' },
+                    { name = 'calc' },
+                    { name = 'emoji' },
+                    { name = 'cmp_matlab' },
+                    { name = "dictionary", keyword_length = 2 },
+                    { name = "treesitter" },
+                    { name = "orgmode" },
+                    --{ name = "latex_symbols" },
+                }),
+                experimental = {
+                    ghost_text = {
+                        hl_group = 'Comment',
+                    },
+                    -- ghost_text = false,
+                    native_menu = false,
+                },
+            })
+        end,
+    },
+    -- }}}
+   #+END_SRC
+
+
+** neo-tree.nvim
+   #+BEGIN_SRC lua
+-- {{{ nvim-neo-tree/neo-tree.nvim
+  {
+    "nvim-neo-tree/neo-tree.nvim",
+    branch = "v3.x",
+    cmd = { "Neotree" },
+    keys = {
+        { '<Leader>e', '<cmd>Neotree filesystem left toggle dir=./<CR>', desc = 'NeoTre[e]' },
+        { '<F7>', '<cmd>Neotree filesystem left toggle dir=c:/Users/ThinkPad/Desktop/<CR>', desc = 'Desktop' },
+    },
+    dependencies = {
+        { "nvim-lua/plenary.nvim" },
+        { "MunifTanjim/nui.nvim" },
+        { "kyazdani42/nvim-web-devicons" },
+    },
+    init = function()
+      vim.g.neo_tree_remove_legacy_commands = 1
+      if vim.fn.argc() == 1 then
+        local stat = vim.loop.fs_stat(vim.fn.argv(0))
+        if stat and stat.type == "directory" then
+          require("neo-tree")
+        end
+      end
+    end,
+    config = function()
+    require("neo-tree").setup({
+        use_default_mappings = false,
+        close_if_last_window = true,
+        popup_border_style = "rounded",
+        window = {
+            auto_expand_width = true,
+        },
+        filesystem = {
+            follow_current_file = {
+                enabled = true,
+                leave_dirs_open = false,
+            },
+            use_libuv_file_watcher = true,
+            hijack_netrw_behavior = "open_current",
+            window = {
+              mappings = {
+                ["h"] = "navigate_up",
+                ["l"] = "toggle_node",
+
+                ["<2-leftmouse>"] = "open",
+                ["<cr>"] = "open",
+
+                ["<C-v>"] = "open_vsplit",
+                ["<c-x>"] = "open_split",
+                ["<C-t>"] = "open_tabnew",
+
+                ["a"] = "add",
+                ["A"] = "add_directory",
+                ["yy"] = "copy_to_clipboard",
+                ["dd"] = "cut_to_clipboard",
+                ["p"] = "paste_from_clipboard",
+                ["X"] = "delete",
+                ["r"] = "rename",
+
+                ["P"] = "toggle_preview",
+                ["<esc>"] = "revert_preview",
+
+                ["."] = "toggle_hidden",
+                ["R"] = "refresh",
+                ["q"] = "close_window",
+                ["?"] = "show_help",
+              },
+            },
+        },
+        default_component_configs = {
+            container = {
+              enable_character_fade = true,
+            },
+            indent = {
+              indent_size = 2,
+              padding = 1, -- extra padding on left hand side
+              with_markers = true,
+              indent_marker = "│",
+              last_indent_marker = "└", -- └
+              highlight = "NeoTreeIndentMarker",
+              with_expanders = true, -- if nil and file nesting is enabled, will enable expanders
+              expander_highlight = "NeoTreeExpander",
+            },
+            icon = {
+              folder_closed = "",
+              folder_open = "",
+              folder_empty = "",
+              default = " ",
+              highlight = "NeoTreeFileIcon",
+            },
+            modified = {
+              symbol = "[+]",
+              highlight = "NeoTreeModified",
+            },
+            name = {
+              trailing_slash = false,
+              use_git_status_colors = true,
+              highlight = "NeoTreeFileName",
+            },
+            git_status = {
+              symbols = {
+                modified  = "○",
+                untracked = "",
+                ignored   = "",
+                unstaged  = "", -- U 
+                staged    = "",
+                conflict  = "",
+              },
+            },
+        },
+    })
+    -- change color for NeoTreeIndent to light blue
+    vim.api.nvim_set_hl(0, "NeoTreeIndentMarker", { fg = "#3FC5FF" })
+    end,
+  },
+-- }}}
+   #+END_SRC
+
+
+** nvimdev/dashboard-nvim
+   #+BEGIN_SRC lua
+-- {{{ nvimdev/dashboard-nvim
+    {
+        "nvimdev/dashboard-nvim",
+        branch = "master",
+        -- commit = "000448d",
+        event = 'BufWinEnter',
+        config = function()
+            require('dashboard').setup {
+                theme = 'doom',
+                config = {
+                    header ={
+                        [[                                             ]],
+                        [[                                             ]],
+                        [[                                             ]],
+                        [[   ▄████▄              ▒▒▒▒▒       ▒▒▒▒▒     ]],
+                        [[  ███▄█▀              ▒ ▄▒ ▄▒     ▒ ▄▒ ▄▒    ]],
+                        [[ ▐████     █  █  █   ▒▒▒▒▒▒▒▒▒   ▒▒▒▒▒▒▒▒▒   ]],
+                        [[  █████▄             ▒▒▒▒▒▒▒▒▒   ▒▒▒▒▒▒▒▒▒   ]],
+                        [[   ▀████▀            ▒ ▒ ▒ ▒ ▒   ▒ ▒ ▒ ▒ ▒  ]],
+                        [[                                             ]],
+                        [[                                             ]],
+                        [[                                             ]],
+                    },
+                    center = {
+                        {
+                            icon    = '  ',  -- 
+                            icon_hl = 'Title',
+                            desc    = 'New File',
+                            desc_hl = 'String',
+                            key     = 'i',
+                            key_hl  = 'Number',
+                            action  = 'enew',
+                        },
+                        {
+                            icon    = '  ',
+                            icon_hl = 'Title',
+                            desc    = 'Find File',
+                            desc_hl = 'String',
+                            key     = 'f',
+                            keymap  = 'SPC f f',
+                            key_hl  = 'Number',
+                            action  = 'Leaderf file'
+                        },
+                        {
+                            icon    = '  ',-- 
+                            icon_hl = 'Title',
+                            desc    = 'Recently Files',
+                            desc_hl = 'String',
+                            key     = 'r',
+                            key_hl  = 'Number',
+                            keymap  = ', r',
+                            action = 'Leaderf mru',
+                        },
+                        {
+                            icon    = '💤 ',--  鈴
+                            icon_hl = 'Title',
+                            desc    = 'Manage Plugins',
+                            desc_hl = 'String',
+                            key     = 'l',
+                            key_hl  = 'Number',
+                            action  = 'Lazy',
+                        },
+                        {
+                            icon    = '  ',
+                            icon_hl = 'Title',
+                            desc    = 'Dotfile',
+                            desc_hl = 'String',
+                            key     = 'd',
+                            keymap  = 'SPC r c',
+                            key_hl  = 'Number',
+                            action  = 'edit $MYVIMRC | tcd %:p:h', --tabnew;edit
+                        },
+                        {
+                            icon    = "  ",
+                            icon_hl = 'Title',
+                            desc    = "Exit",
+                            desc_hl = 'String',
+                            key     = "q",
+                            key_hl  = 'Number',
+                            action  = "qa",
+                        },
+                    },
+                    footer = function()
+                        return {
+                            '',
+                            '',
+                            "🎉 NVIM(v"
+                                .. vim.version().major .. "."
+                                .. vim.version().minor .. "."
+                                .. vim.version().patch .. ") "
+                                .. "loaded "
+                                .. require("lazy").stats().loaded
+                                .. "/"
+                                .. require("lazy").stats().count
+                                .. " plugins  in "
+                                .. require"lazy".stats().startuptime
+                                .. " ms 🎉",
+                        }
+                    end
+                },
+                hide = {
+                    statusline = true,
+                    tabline = true,
+                    winbar = true,
+                },
+            }
+
+            -- random pacman color
+            local pacman_color_list
+            if vim.fn.exists('&bg') and vim.fn.eval('&bg') == 'dark' then
+                pacman_color_list = {
+                    '#000000', '#030303', '#080808', '#0D0D0D', '#121212', '#171717', '#1A1A1A',
+                    -- '#fff304', '#e46e16', '#49b6b1', '#f4a6c5',
+                    -- '#db231d', '#374392', '#0C0C0C', '#C50F1F',
+                    -- '#13A10E', '#C19C00', '#0037DA', '#881798',
+                    -- '#3A96DD', '#CCCCCC', '#767676', '#E74856',
+                    -- '#16C60C', '#e6cf00', '#3B78FF', '#B4009E',
+                    -- '#72b5e4', '#f0c53f', '#ff8784', '#c5c7f1',
+                    -- '#c2d735', '#78d3cc', '#ea8336', '#e43542',
+                    -- '#ebab35', '#ebe735', '#aadd32', '#dcca6b',
+                    -- '#219286', '#2f569c', '#ffb577', '#5282a4',
+                    -- '#edfccf', '#67064c', '#f5bca7', '#95c474',
+                    -- '#dece83', '#de9783', '#f2e700', '#e9e9e9',
+                    -- '#69636d', '#626b98', '#f5f5a7', '#dcca6b',
+                    -- '#b72a83', '#6f2b9d', '#69636d', '#5f569c',
+                }
+            elseif vim.fn.exists('&bg') and vim.fn.eval('&bg') == 'light' then
+                pacman_color_list = {
+                    '#dce0e8', '#e6e9ef', '#eff1f5', '#ccd0da',
+                }
+            end
+
+            local randomIndex_pacman = math.random(1, #pacman_color_list)
+            -- vim.api.nvim_command("hi DashboardHeader guifg='#925ba6'")
+            vim.api.nvim_command("hi DashboardHeader guifg=" .. pacman_color_list[randomIndex_pacman])
+        end,
+    },
+-- }}}
+   #+END_SRC
