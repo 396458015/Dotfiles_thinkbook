@@ -493,12 +493,12 @@ vim.api.nvim_create_autocmd("ColorScheme", {
     group = vim.api.nvim_create_augroup("MyYankHl", { clear = true }),
     callback = set_yank_hl,
 })
-vim.api.nvim_create_autocmd('TextYankPost', {
-    desc = 'Highlight when yanking (copying) text',
-    group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+    desc = "Highlight when yanking or putting text",
+    group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
     callback = function()
-        vim.hl.on_yank({
-            higroup = 'MyYankHighlight',
+        vim.hl.hl_op({
+            higroup = "MyYankHighlight",
             timeout = 200,
         })
     end,
@@ -576,32 +576,32 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
 
     -- {{{ mg979/vim-visual-multi
-    {
-        "mg979/vim-visual-multi",
-        keys = {
-            { "<C-Up>", desc = "Visual Multi up" },
-            { "<C-Down>", desc = "Visual Multi down" },
-            { "<C-z>", desc = "Visual Multi select all" },
-            { "<C-n>", mode = { "n", "x" }, desc = "visual multi" },
-        },
-        config = function()
-            if vim.o.background == "dark" then
-                vim.g.VM_theme = 'iceblue'
-            else
-                vim.g.VM_theme = 'lightblue2'
-            end
-        end,
-        init = function()
-            vim.g.VM_highlight_matches = 'underline'
-            vim.g.VM_maps = {
-                ["Find Under"]         = "<C-n>",
-                ["Find Subword Under"] = "<C-n>",
-                ["Select All"]         = "<C-z>",
-                ["Add Cursor Up"]      = "<C-Up>",
-                ["Add Cursor Down"]    = "<C-Down>",
-            }
-        end,
-    },
+    -- {
+    --     "mg979/vim-visual-multi",
+    --     keys = {
+    --         { "<C-Up>", desc = "Visual Multi up" },
+    --         { "<C-Down>", desc = "Visual Multi down" },
+    --         { "<C-z>", desc = "Visual Multi select all" },
+    --         { "<C-n>", mode = { "n", "x" }, desc = "visual multi" },
+    --     },
+    --     config = function()
+    --         if vim.o.background == "dark" then
+    --             vim.g.VM_theme = 'iceblue'
+    --         else
+    --             vim.g.VM_theme = 'lightblue2'
+    --         end
+    --     end,
+    --     init = function()
+    --         vim.g.VM_highlight_matches = 'underline'
+    --         vim.g.VM_maps = {
+    --             ["Find Under"]         = "<C-n>",
+    --             ["Find Subword Under"] = "<C-n>",
+    --             ["Select All"]         = "<C-z>",
+    --             ["Add Cursor Up"]      = "<C-Up>",
+    --             ["Add Cursor Down"]    = "<C-Down>",
+    --         }
+    --     end,
+    -- },
     -- }}}
     -- {{{ nvim-lualine/lualine.nvim
     {
@@ -3359,6 +3359,9 @@ if vim.o.background == "dark" then
     -- search color
     vim.api.nvim_set_hl(0, "Search", { fg = "#ccd0da", bg = "#228b22" })
 
+    -- multicursor
+    vim.api.nvim_set_hl(0, "MCursor", { reverse = true, bold = true })
+
     -- cuc cul color
     vim.api.nvim_set_hl(0, "CursorLine",   { bg = "#3C4452" })
     vim.api.nvim_set_hl(0, "Cursorcolumn", { bg = "#3C4452" })
@@ -3368,11 +3371,13 @@ if vim.o.background == "dark" then
 
     -- blink border
     vim.api.nvim_set_hl(0, "BlinkCmpMenuBorder", { fg = "#8b949e", })
-    vim.api.nvim_set_hl(0, "BlinkCmpDocBorder",  { fg = "#8b949e", })
+    vim.api.nvim_set_hl(0, "BlinkCmpDocBorder",  { fg = "#8b949e", bg = "NONE", })
 
     -- blink color
     vim.api.nvim_set_hl(0, "BlinkCmpLabelMatch", { fg = "#e7828e", bg = nil, bold = true })  -- #9CDCFE
     vim.api.nvim_set_hl(0, "PmenuSel",           { fg = nil, bg = "#3c4452"})  -- cmp 选中行背景颜色
+    vim.api.nvim_set_hl(0, "BlinkCmpDoc", { bg = "NONE", })
+    vim.api.nvim_set_hl(0, "BlinkCmpDocSeparator", { link = "Normal", })
 
     -- blink 菜单
     vim.api.nvim_set_hl(0, "Pmenu",                   { fg = "#5b678f", bg = nil })  -- blink documentation font color
