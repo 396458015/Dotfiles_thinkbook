@@ -13,7 +13,31 @@
         }
     },
     "display": {
-        "separator": " "
+        "separator": " ",
+        "color": {
+            "keys": "#838ba7",
+            "output": "#c6d0f5"
+        },
+        "percent": {
+            "type": 9,
+            "color": {
+                "green": "#16c60c",
+                "yellow": "#e5c890",
+                "red": "#e78284"
+            }
+        },
+        "bar": {
+            "width": 10,
+            "char": {
+                "elapsed": "■",
+                "total": "■"
+            },
+            "color": {
+                "elapsed": "auto",
+                "total": "#51576d"
+            },
+            "border": null
+        }
     },
     "modules": [
         {
@@ -22,20 +46,20 @@
         },
         {
             "type": "title",
-            "key": "│ {#31} user    {#keys}│",
+            "key": "│ {##e78284} user    {#keys}│",
             "format": "{user-name}@{host-name}"
         },
         {
             "type": "os",
-            "key": "│ {#32}{icon} os      {#keys}│"
+            "key": "│ {##a6d189}{icon} os      {#keys}│"
         },
         {
             "type": "uptime",
-            "key": "│ {#33}󰅐 uptime  {#keys}│"
+            "key": "│ {##e5c890}󰅐 uptime  {#keys}│"
         },
         {
             "type": "shell",
-            "key": "│ {#34} shell   {#keys}│"
+            "key": "│ {##8caaee} shell   {#keys}│"
         },
 
         {
@@ -44,37 +68,45 @@
         },
         {
             "type": "cpu",
-            "key": "│ {#31}󰍛 cpu     {#keys}│",
+            "key": "│ {##e78284}󰍛 cpu     {#keys}│",
             "showPeCoreCount": true
         },
         {
             "type": "gpu",
-            "key": "│ {#32}󰢮 gpu     {#keys}│",
+            "key": "│ {##a6d189}󰢮 gpu     {#keys}│",
             "hideType": "integrated",
             "driverSpecific": false,
             "format": "lua:local g = ...; if g.name:find('RTX 5060', 1, true) then return g.name .. ' @ ' .. tostring(g.frequency) end"
         },
         {
             "type": "memory",
-            "key": "│ {#33} memory  {#keys}│"
+            "key": "│ {##e5c890} memory  {#keys}│",
+            "percent": {
+                "type": 27
+            }
         },
         {
             "type": "disk",
-            "format": "lua:local d = ...; disks = disks or {}; table.insert(disks, string.format('%s %.0f GB (%s)', d.mountpoint:sub(1, 2), (d.bytesTotal - d.bytesUsed) / 1024^3, d.sizePercentage))"
+            "format": "lua:local d = ...; if d.bytesTotal <= 0 then return end; disks = disks or {}; local p = d.bytesUsed / d.bytesTotal * 100; local w = 5; local n = math.floor(p * w / 100 + 0.5); local e = string.char(27) .. '['; local c = e .. (p <= 50 and '38;2;22;198;12m' or p <= 80 and '38;2;229;200;144m' or '38;2;231;130;132m'); local t = e .. '38;2;198;208;245m'; local g = e .. '38;2;81;87;109m'; table.insert(disks, d.mountpoint:sub(1, 2) .. ' ' .. c .. string.rep('■', n) .. g .. string.rep('■', w - n) .. ' ' .. c .. string.format('%.0f%%', p) .. t)"
         },
         {
             "type": "custom",
-            "key": "│ {#34}󰉉 disk    {#keys}│",
+            "key": "│ {##8caaee}󰉉 disk    {#keys}│",
             "format": "lua:local s = table.concat(disks or {}, ' | '); disks = nil; return s"
         },
         {
             "type": "display",
-            "key": "│ {#35}󰍹 display {#keys}│",
+            "key": "│ {##ca9ee6}󰍹 display {#keys}│",
             "compactType": "original-with-refresh-rate"
         },
         {
             "type": "battery",
-            "key": "│ {#36}󰁹 battery {#keys}│"
+            "key": "│ {##81c8be}󰁹 battery {#keys}│",
+            "percent": {
+                "type": 27,
+                "green": 50,
+                "yellow": 20
+            }
         },
 
         {
@@ -83,14 +115,19 @@
         },
         {
             "type": "localip",
-            "key": "│ {#31}󰩟 network {#keys}│",
+            "key": "│ {##e78284}󰩟 network {#keys}│",
             "defaultRouteOnly": true,
             "format": "{ipv4} ({ifname})"
         },
         {
             "type": "wifi",
-            "key": "│ {#32}󰖩 wifi    {#keys}│",
-            "format": "{ssid} | {protocol} | {signal-quality}"
+            "key": "│ {##a6d189}󰖩 wifi    {#keys}│",
+            "percent": {
+                "type": 27,
+                "green": 75,
+                "yellow": 50
+            },
+            "format": "{signal-quality-bar} {ssid} | {protocol} | {signal-quality}"
         },
 
         {
@@ -98,9 +135,9 @@
             "key": "├───────────┤"
         },
         {
-            "type": "colors",
-            "key": "│ {#39} colors  {#keys}│",
-            "symbol": "circle"
+            "type": "custom",
+            "key": "│ {##c6d0f5} colors  {#keys}│",
+            "format": "{##f2d5cf}● {##e78284}● {##ef9f76}● {##e5c890}● {##a6d189}● {##81c8be}● {##8caaee}● {##ca9ee6}● {##babbf1}●{#}"
         },
         {
             "type": "custom",
