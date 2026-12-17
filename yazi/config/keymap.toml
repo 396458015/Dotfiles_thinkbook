@@ -130,10 +130,6 @@ keymap = [
 	{ on = "w", run = "tasks:show", desc = "Show the tasks manager" },
 
 	# Goto
-	# { on = [ "g", "h" ],       run = "cd ~",             desc = "Go to the home directory" },
-	# { on = [ "g", "c" ],       run = "cd ~/.config",     desc = "Go to the config directory" },
-	# { on = [ "g", "d" ],       run = "cd ~/Downloads",   desc = "Go to the downloads directory" },
-	# { on = [ "g", "t" ],       run = "cd /tmp",          desc = "Go to the temporary directory" },
 	{ on = [ "g", "<Space>" ], run = "cd --interactive", desc = "Go to a directory interactively" },
 
 	{ on = [ "g", "d" ], run = "cd 'C:/Users/ThinkPad/Desktop'", desc = "Desktop" },
@@ -141,21 +137,19 @@ keymap = [
 	{ on = [ "g", "p" ], run = "cd 'D:/Dotfiles/PowerShell'", desc = "powershell config" },
 	{ on = [ "g", "W" ], run = "cd 'D:/Dotfiles/windows-terminal/settings'", desc = "Wterminal config" },
 	{ on = [ "g", "v" ], run = "cd 'D:/Dotfiles/nvim'", desc = "neovim config" },
-	{ on = [ "g", "V" ], run = "cd 'C:/Users/ThinkPad/AppData/Roaming/Code/User'", desc = "Vscode config" },
+	# { on = [ "g", "V" ], run = "cd 'C:/Users/ThinkPad/AppData/Roaming/Code/User'", desc = "Vscode config" },
 	{ on = [ "g", "y" ], run = "cd 'D:/Dotfiles/yazi/config'", desc = "yazi config" },
 	{ on = [ "g", "l" ], run = "cd 'D:/Dotfiles/lazygit'", desc = "lazygit config" },
 	{ on = [ "g", "s" ], run = "cd 'C:/Users/ThinkPad/AppData/Roaming/Microsoft/Windows/Start Menu/Programs'", desc = "Start Menu (Win10)" },
     { on = [ "g", "T" ], run = "plugin trash", desc = "Go to trash bin" },
-	{ on = [ "g", "t" ], run = "cd 'C:/Users/ThinkPad/AppData/Roaming/typst/packages/local'", desc = "typst templates" },
+	# { on = [ "g", "t" ], run = "cd 'C:/Users/ThinkPad/AppData/Roaming/typst/packages/local'", desc = "typst templates" },
 
-	{ on = [ "g", "L" ], run = "cd '//wsl.localhost/Ubuntu/home/thinkpad/latex/latex_note'", desc = "Latex notes" },
+	# { on = [ "g", "L" ], run = "cd '//wsl.localhost/Ubuntu/home/thinkpad/latex/latex_note'", desc = "Latex notes" },
 
-	# { on = [ "g", "t" ], run = "cd 'D:/Program Files/TotalCMD'", desc = "Total Commander config" },
 	{ on = [ "g", "n" ], run = "cd 'F:/Cache/ChromeDownload'", desc = "Chrome Download" },
-	{ on = [ "g", "1" ], run = "cd 'F:/NPU/mxl_nputhesis'", desc = "NPU thesis" },
+	# { on = [ "g", "1" ], run = "cd 'F:/NPU/mxl_nputhesis'", desc = "NPU thesis" },
 
 	{ on = [ "g", "x" ], run = "cd 'F:/1_work/西安航空学院'", desc = "西航" },
-	{ on = [ "g", "G" ], run = "cd 'E:/Github/My_plugins'", desc = "Github plugin" },
 	# Help
 	{ on = "<F1>", run = "help", desc = "Open help" },
 ]
