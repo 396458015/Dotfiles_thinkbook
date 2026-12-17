@@ -15,8 +15,8 @@ My personal dotfiles: neovim, yazi, powershell, windows-terminal, keyboard, etc.
 ### PowerShell
 `mklink /D C:\Users\ThinkPad\Documents\PowerShell D:\Dotfiles\PowerShell`
 
-### winfetch
-`mklink /D C:\Users\ThinkPad\.config\winfetch D:\Dotfiles\winfetch`
+### fastfetch
+`mklink /D C:\Users\ThinkPad\.config\fastfetch D:\Dotfiles\fastfetch`
 
 ### windows-terminal
 `mklink /D D:\Scoop\apps\windows-terminal\current\settings D:\Dotfiles\windows-terminal\settings`  

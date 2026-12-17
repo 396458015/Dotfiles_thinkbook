@@ -1,0 +1,109 @@
+// Inspired by Catnap (https://github.com/iinsertNameHere/catnap)
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+    "logo": {
+        "type": "builtin",
+        "source": "linux",
+        "padding": {
+            "top": 1,
+            "left": 1,
+            "right": 3
+        }
+    },
+    "display": {
+        "separator": " "
+    },
+    "modules": [
+        {
+            "type": "custom",
+            "key": "╭───────────╮"
+        },
+        {
+            "type": "title",
+            "key": "│ {#31} user    {#keys}│",
+            "format": "{user-name}@{host-name}"
+        },
+        {
+            "type": "os",
+            "key": "│ {#32}{icon} os      {#keys}│"
+        },
+        {
+            "type": "uptime",
+            "key": "│ {#33}󰅐 uptime  {#keys}│"
+        },
+        {
+            "type": "shell",
+            "key": "│ {#34} shell   {#keys}│"
+        },
+
+        {
+            "type": "custom",
+            "key": "├───────────┤"
+        },
+        {
+            "type": "cpu",
+            "key": "│ {#31}󰍛 cpu     {#keys}│",
+            "showPeCoreCount": true
+        },
+        {
+            "type": "gpu",
+            "key": "│ {#32}󰢮 gpu     {#keys}│",
+            "hideType": "integrated",
+            "driverSpecific": false,
+            "format": "lua:local g = ...; if g.name:find('RTX 5060', 1, true) then return g.name .. ' @ ' .. tostring(g.frequency) end"
+        },
+        {
+            "type": "memory",
+            "key": "│ {#33} memory  {#keys}│"
+        },
+        {
+            "type": "disk",
+            "format": "lua:local d = ...; disks = disks or {}; table.insert(disks, string.format('%s %.0f GB (%s)', d.mountpoint:sub(1, 2), (d.bytesTotal - d.bytesUsed) / 1024^3, d.sizePercentage))"
+        },
+        {
+            "type": "custom",
+            "key": "│ {#34}󰉉 disk    {#keys}│",
+            "format": "lua:local s = table.concat(disks or {}, ' | '); disks = nil; return s"
+        },
+        {
+            "type": "display",
+            "key": "│ {#35}󰍹 display {#keys}│",
+            "compactType": "original-with-refresh-rate"
+        },
+        {
+            "type": "battery",
+            "key": "│ {#36}󰁹 battery {#keys}│"
+        },
+
+        {
+            "type": "custom",
+            "key": "├───────────┤"
+        },
+        {
+            "type": "localip",
+            "key": "│ {#31}󰩟 network {#keys}│",
+            "defaultRouteOnly": true,
+            "format": "{ipv4} ({ifname})"
+        },
+        {
+            "type": "wifi",
+            "key": "│ {#32}󰖩 wifi    {#keys}│",
+            "format": "{ssid} | {protocol} | {signal-quality}"
+        },
+
+        {
+            "type": "custom",
+            "key": "├───────────┤"
+        },
+        {
+            "type": "colors",
+            "key": "│ {#39} colors  {#keys}│",
+            "symbol": "circle"
+        },
+        {
+            "type": "custom",
+            "key": "╰───────────╯"
+        }
+    ]
+}

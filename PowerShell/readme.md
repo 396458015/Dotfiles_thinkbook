@@ -79,7 +79,7 @@ scoop install windows-terminal
 ### 2.2 PowerShell Profile、图标和 Starship
 
 ```powershell
-scoop install terminal-icons starship winfetch fzf bat scoop-completion scoop-search
+scoop install terminal-icons starship fastfetch fzf bat scoop-completion scoop-search
 ```
 
 PowerShell 7 配置文件的位置请以以下命令为准：
@@ -106,7 +106,7 @@ Invoke-Expression (& { (zoxide init powershell | Out-String) })
 - **Starship**：原配置文件为 `~/Documents/PowerShell/starship.toml`；非默认位置时必须设置 `STARSHIP_CONFIG`。配色还受 Windows Terminal、PowerShell 和 Starship 各自配置影响。
 - **Terminal-Icons**：安装模块后，还必须通过 `Import-Module Terminal-Icons` 加载。
 - **PSReadLine**：PowerShell 7 通常自带，无需重复安装；补全/快捷键沿用迁移的 Profile。
-- **winfetch**：原配置 `~/.config/winfetch/config.ps1`，`wf`/`ff` 等别名取决于自己的 Profile。项目：<https://github.com/lptstr/winfetch>。
+- **fastfetch**：原配置 `C:\Users\ThinkPad\.config\fastfetch\config.jsonc`，安装完成后使用`fastfetch --gen-config`创建配置文件。项目：<https://github.com/fastfetch-cli/fastfetch>。
 - **fzf**：`Ctrl+F`、`Ctrl+G` 为原 Profile 中的自定义快捷键，并非 fzf 安装后的统一默认值。中文路径显示异常时检查终端 UTF-8 设置。
 
 Bat 常用命令：
@@ -374,7 +374,7 @@ uv pip tree --python D:\Py_Envs\general\Scripts\python.exe
 
 - [ ] Scoop 安装在 `D:\Scoop`，`extras`、`versions` 已添加，Git 访问正常。
 - [ ] Windows Terminal 选用了正确的配色方案和 Nerd Font；PowerShell Profile、Starship、Catppuccin、Terminal-Icons 已迁移。
-- [ ] fzf、bat、winfetch、Yazi、zoxide 能正常运行，中文路径和快捷键符合原习惯。
+- [ ] fzf、bat、fastfetch、Yazi、zoxide 能正常运行，中文路径和快捷键符合原习惯。
 - [ ] `uv python list --only-installed` 可看到 Python 3.15；`nvim` 与 `general` 虚拟环境隔离。
 - [ ] Neovim 的 `:checkhealth vim.provider` 正常，Python Provider 指向 `D:/Py_Envs/nvim/Scripts/python.exe`。
 - [ ] Neovim 中 `:lua print(table.concat(require('nvim-treesitter').get_installed(), ', '))` 能列出安装的解析器。
