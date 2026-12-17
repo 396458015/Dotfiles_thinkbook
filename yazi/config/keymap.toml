@@ -138,14 +138,12 @@ keymap = [
 
 	{ on = [ "g", "d" ], run = "cd 'C:/Users/ThinkPad/Desktop'", desc = "Desktop" },
 	{ on = [ "g", "D" ], run = "cd 'D:/Dotfiles'", desc = "Dotfiles" },
-	{ on = [ "g", "p" ], run = "cd 'C:/Users/ThinkPad/Documents/PowerShell'", desc = "powershell config" },
-	{ on = [ "g", "a" ], run = "cd 'C:/Users/ThinkPad/AppData/Roaming/alacritty'", desc = "alacritty config" },
-	{ on = [ "g", "w" ], run = "cd 'C:/Users/ThinkPad/.config/wezterm'", desc = "wezterm config" },
+	{ on = [ "g", "p" ], run = "cd 'D:/Dotfiles/PowerShell'", desc = "powershell config" },
 	{ on = [ "g", "W" ], run = "cd 'D:/Dotfiles/windows-terminal/settings'", desc = "Wterminal config" },
-	{ on = [ "g", "v" ], run = "cd 'C:/Users/ThinkPad/AppData/Local/nvim'", desc = "neovim config" },
+	{ on = [ "g", "v" ], run = "cd 'D:/Dotfiles/nvim'", desc = "neovim config" },
 	{ on = [ "g", "V" ], run = "cd 'C:/Users/ThinkPad/AppData/Roaming/Code/User'", desc = "Vscode config" },
-	{ on = [ "g", "y" ], run = "cd 'C:/Users/ThinkPad/AppData/Roaming/yazi/config'", desc = "yazi config" },
-	{ on = [ "g", "l" ], run = "cd 'C:/Users/ThinkPad/AppData/Roaming/lazygit'", desc = "lazygit config" },
+	{ on = [ "g", "y" ], run = "cd 'D:/Dotfiles/yazi/config'", desc = "yazi config" },
+	{ on = [ "g", "l" ], run = "cd 'D:/Dotfiles/lazygit'", desc = "lazygit config" },
 	{ on = [ "g", "s" ], run = "cd 'C:/Users/ThinkPad/AppData/Roaming/Microsoft/Windows/Start Menu/Programs'", desc = "Start Menu (Win10)" },
     { on = [ "g", "T" ], run = "plugin trash", desc = "Go to trash bin" },
 	{ on = [ "g", "t" ], run = "cd 'C:/Users/ThinkPad/AppData/Roaming/typst/packages/local'", desc = "typst templates" },
@@ -156,7 +154,7 @@ keymap = [
 	{ on = [ "g", "n" ], run = "cd 'F:/Cache/ChromeDownload'", desc = "Chrome Download" },
 	{ on = [ "g", "1" ], run = "cd 'F:/NPU/mxl_nputhesis'", desc = "NPU thesis" },
 
-	{ on = [ "g", "x" ], run = "cd 'F:/西安航空学院'", desc = "西航" },
+	{ on = [ "g", "x" ], run = "cd 'F:/1_work/西安航空学院'", desc = "西航" },
 	{ on = [ "g", "G" ], run = "cd 'E:/Github/My_plugins'", desc = "Github plugin" },
 	# Help
 	{ on = "<F1>", run = "help", desc = "Open help" },
